@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import logo from "./assets/brand-logo.png"
+import logo from "./assets/brand-logo.svg"
 import { createInvoicePdf } from "./invoicePdf"
 import { createOrder, getOrders, getProducts, login as authenticateStudent, requestPasswordReset, resetPassword, verifyGoogleStudent, type ApiOrder, type ApiProject } from "./api"
 import { getStudentQueries, submitStudentQuery, type SupportQuery } from "./adminApi"
