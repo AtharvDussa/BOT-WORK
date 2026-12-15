@@ -4,8 +4,9 @@ import { createInvoicePdf } from "./invoicePdf"
 import { createOrder, getOrders, getProducts, login as authenticateStudent, requestPasswordReset, resetPassword, verifyGoogleStudent, type ApiOrder, type ApiProject } from "./api"
 import { getStudentQueries, submitStudentQuery, type SupportQuery } from "./adminApi"
 import AdminPanel from "./AdminPanel"
+import { AcademicCatalogue, ComponentsStore } from "./catalogue/CatalogueViews"
 
-type Page = "landing" | "login" | "verify" | "invalid" | "reset-password" | "home" | "projects" | "interesting" | "details" | "cart" | "checkout" | "payment" | "processing" | "success" | "failed" | "pending" | "invoice" | "orders" | "order-detail" | "profile" | "admin" | "design-system" | "help"
+type Page = "landing" | "login" | "verify" | "invalid" | "reset-password" | "home" | "projects" | "interesting" | "academic" | "components" | "details" | "cart" | "checkout" | "payment" | "processing" | "success" | "failed" | "pending" | "invoice" | "orders" | "order-detail" | "profile" | "admin" | "design-system" | "help"
 type Project = ApiProject
 type CartItem = { id: number; quantity: number }
 type Theme = "light" | "dark"
@@ -708,9 +709,12 @@ function Field({
 }
 
 export default function App() {
-  const [page, setPage] = useState<Page>(() =>
-    new URLSearchParams(window.location.search).has("resetToken") ? "reset-password" : "login",
-  )
+  const [page, setPage] = useState<Page>(() => {
+    const params = new URLSearchParams(window.location.search)
+    const requested = params.get("page")
+    if (requested === "academic" || requested === "components" || requested === "home" || requested === "projects") return requested as Page
+    return params.has("resetToken") ? "reset-password" : "login"
+  })
   const [authenticated, setAuthenticated] = useState(false)
   const [projects, setProjects] = useState<Project[]>(initialProjects)
   const [orders, setOrders] = useState<ApiOrder[]>([])
@@ -1181,6 +1185,8 @@ export default function App() {
   const navItems: { label: string; target: Page }[] = [
     { label: "Home", target: "home" },
     { label: "Projects", target: "projects" },
+    { label: "Academic Projects", target: "academic" },
+    { label: "Components", target: "components" },
     { label: "More Interesting", target: "interesting" },
     { label: "My Orders", target: "orders" },
     { label: "Help Desk", target: "help" },
@@ -1265,6 +1271,8 @@ export default function App() {
         <div>
           <strong>Explore</strong>
           <button onClick={() => navigate("projects")}>All project kits</button>
+          <button onClick={() => navigate("academic")}>Academic projects</button>
+          <button onClick={() => navigate("components")}>Components store</button>
           <button onClick={() => navigate("interesting")}>
             More interesting
           </button>
@@ -1985,6 +1993,8 @@ export default function App() {
           </div>
         </main>
       )}
+      {page === "academic" && <AcademicCatalogue notify={notify} />}
+      {page === "components" && <ComponentsStore notify={notify} />}
       {page === "details" && (
         <main className="container page-main">
           <div className="breadcrumbs">

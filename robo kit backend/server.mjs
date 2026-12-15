@@ -1,7 +1,7 @@
 import dns from 'node:dns';
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { readFile } from "node:fs/promises"
 import "dotenv/config"
 import { createServer } from "node:http"
@@ -25,6 +25,10 @@ const adminSessions = new Map()
 const orderStatuses = ["Pending", "Processing", "Shipped", "Delivered"]
 const queryStatuses = ["Open", "In Progress", "Answered", "Closed"]
 const paymentMethods = ["UPI", "Card", "Net Banking", "QR Code", "Cash on Delivery"]
+const catalogueSeedPath = fileURLToPath(new URL("./catalogue-seed.json", import.meta.url))
+const catalogueSeed = existsSync(catalogueSeedPath)
+  ? JSON.parse(readFileSync(catalogueSeedPath, "utf8"))
+  : { academicProjects: [], components: [] }
 const frontendContentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -56,6 +60,9 @@ async function connectDatabase() {
   const productsCollection = database.collection("products")
   const orders = database.collection("orders")
   const queries = database.collection("queries")
+  const academicCollection = database.collection("academicProjects")
+  const componentCollection = database.collection("components")
+  const bomCollection = database.collection("projectBoms")
   await Promise.all([
     students.createIndex({ id: 1 }, { unique: true }),
     productsCollection.createIndex({ id: 1 }, { unique: true }),
@@ -63,6 +70,11 @@ async function connectDatabase() {
     queries.createIndex({ queryId: 1 }, { unique: true }),
     queries.createIndex({ studentId: 1, createdAt: -1 }),
     queries.createIndex({ status: 1, createdAt: -1 }),
+    academicCollection.createIndex({ id: 1 }, { unique: true }),
+    academicCollection.createIndex({ grade: 1 }),
+    componentCollection.createIndex({ id: 1 }, { unique: true }),
+    componentCollection.createIndex({ category: 1 }),
+    bomCollection.createIndex({ projectId: 1 }, { unique: true }),
   ])
 
   await Promise.all(
@@ -74,6 +86,24 @@ async function connectDatabase() {
       ),
     ),
   )
+
+  // Backward-compatible catalogue seeding: only inserts documents that do not exist.
+  await Promise.all([
+    ...catalogueSeed.academicProjects.map((item) =>
+      academicCollection.updateOne(
+        { id: item.id },
+        { $setOnInsert: { ...item, bomVerified: false, createdAt: new Date() } },
+        { upsert: true },
+      ),
+    ),
+    ...catalogueSeed.components.map((item) =>
+      componentCollection.updateOne(
+        { id: item.id },
+        { $setOnInsert: { ...item, createdAt: new Date() } },
+        { upsert: true },
+      ),
+    ),
+  ])
 }
 
 function send(response, status, payload) {
@@ -227,6 +257,97 @@ function validateProduct(body, partial = false) {
   return product
 }
 
+function validateCatalogueProject(body, partial = false) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) throw new ApiError(400, "Project details must be an object.")
+  const strings = {
+    sourceName: 200, displayName: 200, grade: 80, category: 80, image: 1000,
+    difficulty: 40, description: 5000, workingPrinciple: 5000, availability: 40,
+  }
+  const result = {}
+  for (const [field, max] of Object.entries(strings)) {
+    if (body[field] === undefined && partial) continue
+    if (typeof body[field] !== "string" || !body[field].trim() || body[field].length > max) {
+      throw new ApiError(400, `${field} is required and must be no more than ${max} characters.`)
+    }
+    result[field] = body[field].trim()
+  }
+  for (const field of ["price", "threeDPrice"]) {
+    if (body[field] === undefined && partial) continue
+    if (body[field] === null) { result[field] = null; continue }
+    const value = Number(body[field])
+    if (!Number.isFinite(value) || value < 0) throw new ApiError(400, `Enter a valid ${field}.`)
+    result[field] = value
+  }
+  if (body.learningOutcomes !== undefined) {
+    if (!Array.isArray(body.learningOutcomes) || body.learningOutcomes.some((v) => typeof v !== "string")) throw new ApiError(400, "Invalid learning outcomes.")
+    result.learningOutcomes = body.learningOutcomes
+  }
+  if (body.features !== undefined) {
+    if (!Array.isArray(body.features) || body.features.some((v) => typeof v !== "string")) throw new ApiError(400, "Invalid features.")
+    result.features = body.features
+  }
+  if (body.suggestedComponents !== undefined) {
+    if (!Array.isArray(body.suggestedComponents)) throw new ApiError(400, "Invalid component list.")
+    result.suggestedComponents = body.suggestedComponents
+  }
+  if (body.bomVerified !== undefined) {
+    if (typeof body.bomVerified !== "boolean") throw new ApiError(400, "bomVerified must be true or false.")
+    result.bomVerified = body.bomVerified
+  }
+  if (body.images !== undefined) {
+    if (!Array.isArray(body.images) || body.images.some((v) => typeof v !== "string")) throw new ApiError(400, "Invalid project images.")
+    result.images = body.images
+  }
+  return result
+}
+
+function validateCatalogueComponent(body, partial = false) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) throw new ApiError(400, "Component details must be an object.")
+  const result = {}
+  for (const field of ["name", "category", "description", "availability"]) {
+    if (body[field] === undefined && partial) continue
+    if (typeof body[field] !== "string" || !body[field].trim() || body[field].length > 1000) throw new ApiError(400, `${field} is required.`)
+    result[field] = body[field].trim()
+  }
+  if (body.price !== undefined) {
+    if (body.price === null) result.price = null
+    else {
+      const value = Number(body.price)
+      if (!Number.isFinite(value) || value < 0) throw new ApiError(400, "Enter a valid price.")
+      result.price = value
+    }
+  }
+  if (body.specifications !== undefined) {
+    if (!Array.isArray(body.specifications)) throw new ApiError(400, "Invalid specifications.")
+    result.specifications = body.specifications
+  }
+  return result
+}
+
+function filterCatalogue(items, params, textFields) {
+  const search = params.get("search")?.trim().toLowerCase() || ""
+  const category = params.get("category")?.trim()
+  const grade = params.get("grade")?.trim()
+  const difficulty = params.get("difficulty")?.trim()
+  const min = params.get("minPrice")
+  const max = params.get("maxPrice")
+  let result = items.filter((item) => {
+    const price = item.price ?? 0
+    return (!search || textFields.some((field) => String(item[field] || "").toLowerCase().includes(search))) &&
+      (!category || item.category === category) &&
+      (!grade || item.grade === grade) &&
+      (!difficulty || item.difficulty === difficulty) &&
+      (min === null || price >= Number(min)) &&
+      (max === null || price <= Number(max))
+  })
+  const sort = params.get("sort")
+  if (sort === "price-asc") result = [...result].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))
+  if (sort === "price-desc") result = [...result].sort((a, b) => (b.price ?? -1) - (a.price ?? -1))
+  if (sort === "name") result = [...result].sort((a, b) => (a.displayName || a.name || "").localeCompare(b.displayName || b.name || ""))
+  if (sort === "category") result = [...result].sort((a, b) => a.category.localeCompare(b.category))
+  return result
+}
+
 export function createApiServer() {
   return createServer(async (request, response) => {
     const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`)
@@ -264,6 +385,32 @@ export function createApiServer() {
           .sort({ id: 1 })
           .toArray()
         return send(response, 200, products)
+      }
+      if (request.method === "GET" && url.pathname === "/api/academic/projects") {
+        const items = await database.collection("academicProjects")
+          .find({}, { projection: { _id: 0, createdAt: 0 } }).sort({ id: 1 }).toArray()
+        return send(response, 200, filterCatalogue(items, url.searchParams, ["displayName", "sourceName", "grade", "category"]))
+      }
+      const academicMatch = url.pathname.match(/^\/api\/academic\/projects\/(\d+)$/)
+      if (request.method === "GET" && academicMatch) {
+        const item = await database.collection("academicProjects").findOne(
+          { id: Number(academicMatch[1]) }, { projection: { _id: 0, createdAt: 0 } },
+        )
+        if (!item) throw new ApiError(404, "Academic project not found.")
+        return send(response, 200, item)
+      }
+      if (request.method === "GET" && url.pathname === "/api/components") {
+        const items = await database.collection("components")
+          .find({}, { projection: { _id: 0, createdAt: 0 } }).sort({ id: 1 }).toArray()
+        return send(response, 200, filterCatalogue(items, url.searchParams, ["name", "category", "description"]))
+      }
+      const componentMatch = url.pathname.match(/^\/api\/components\/(\d+)$/)
+      if (request.method === "GET" && componentMatch) {
+        const item = await database.collection("components").findOne(
+          { id: Number(componentMatch[1]) }, { projection: { _id: 0, createdAt: 0 } },
+        )
+        if (!item) throw new ApiError(404, "Component not found.")
+        return send(response, 200, item)
       }
       if (request.method === "POST" && ["/api/auth/google", "/api/auth/verify-google"].includes(url.pathname)) {
         const body = await readJson(request)
@@ -374,6 +521,9 @@ export function createApiServer() {
         const orders = database.collection("orders")
         const queries = database.collection("queries")
         const products = database.collection("products")
+        const academicCollection = database.collection("academicProjects")
+        const componentCollection = database.collection("components")
+        const bomCollection = database.collection("projectBoms")
 
         if (request.method === "GET" && url.pathname === "/api/admin/dashboard") {
           const [
@@ -513,6 +663,82 @@ export function createApiServer() {
           const result = await products.updateOne({ id }, { $set: { ...product, updatedAt: new Date() } })
           if (result.matchedCount === 0) throw new ApiError(404, "Product not found.")
           return send(response, 200, { message: "Product updated." })
+        }
+        if (request.method === "GET" && url.pathname === "/api/admin/academic/projects") {
+          const items = await academicCollection.find({}, { projection: { _id: 0 } }).sort({ id: 1 }).toArray()
+          return send(response, 200, filterCatalogue(items, url.searchParams, ["displayName", "sourceName", "grade", "category"]))
+        }
+        if (request.method === "POST" && url.pathname === "/api/admin/academic/projects") {
+          const body = await readJson(request)
+          const project = validateCatalogueProject(body)
+          const last = await academicCollection.find({}, { projection: { id: 1 } }).sort({ id: -1 }).limit(1).next()
+          project.id = (last?.id || 0) + 1
+          project.bomVerified = false
+          project.createdAt = new Date()
+          await academicCollection.insertOne(project)
+          const { _id, ...publicProject } = project
+          return send(response, 201, publicProject)
+        }
+        const adminAcademicMatch = url.pathname.match(/^\/api\/admin\/academic\/projects\/(\d+)$/)
+        if (adminAcademicMatch) {
+          const id = Number(adminAcademicMatch[1])
+          if (request.method === "PUT") {
+            const body = await readJson(request)
+            const project = validateCatalogueProject(body, true)
+            const result = await academicCollection.updateOne({ id }, { $set: { ...project, updatedAt: new Date() } })
+            if (result.matchedCount === 0) throw new ApiError(404, "Academic project not found.")
+            return send(response, 200, { message: "Academic project updated." })
+          }
+          if (request.method === "DELETE") {
+            const result = await academicCollection.deleteOne({ id })
+            await bomCollection.deleteOne({ projectId: id })
+            if (result.deletedCount === 0) throw new ApiError(404, "Academic project not found.")
+            return send(response, 200, { message: "Academic project deleted." })
+          }
+        }
+        const bomApprovalMatch = url.pathname.match(/^\/api\/admin\/academic\/projects\/(\d+)\/bom$/)
+        if (request.method === "PUT" && bomApprovalMatch) {
+          const projectId = Number(bomApprovalMatch[1])
+          const body = await readJson(request)
+          if (typeof body.approved !== "boolean") throw new ApiError(400, "approved must be true or false.")
+          const items = Array.isArray(body.items) ? body.items : []
+          await bomCollection.updateOne(
+            { projectId },
+            { $set: { projectId, items, verified: body.approved, updatedAt: new Date() } },
+            { upsert: true },
+          )
+          await academicCollection.updateOne({ id: projectId }, { $set: { bomVerified: body.approved } })
+          return send(response, 200, { message: body.approved ? "BOM approved." : "BOM verification removed." })
+        }
+        if (request.method === "GET" && url.pathname === "/api/admin/components") {
+          const items = await componentCollection.find({}, { projection: { _id: 0 } }).sort({ id: 1 }).toArray()
+          return send(response, 200, filterCatalogue(items, url.searchParams, ["name", "category", "description"]))
+        }
+        if (request.method === "POST" && url.pathname === "/api/admin/components") {
+          const body = await readJson(request)
+          const component = validateCatalogueComponent(body)
+          const last = await componentCollection.find({}, { projection: { id: 1 } }).sort({ id: -1 }).limit(1).next()
+          component.id = (last?.id || 1000) + 1
+          component.createdAt = new Date()
+          await componentCollection.insertOne(component)
+          const { _id, ...publicComponent } = component
+          return send(response, 201, publicComponent)
+        }
+        const adminComponentMatch = url.pathname.match(/^\/api\/admin\/components\/(\d+)$/)
+        if (adminComponentMatch) {
+          const id = Number(adminComponentMatch[1])
+          if (request.method === "PUT") {
+            const body = await readJson(request)
+            const component = validateCatalogueComponent(body, true)
+            const result = await componentCollection.updateOne({ id }, { $set: { ...component, updatedAt: new Date() } })
+            if (result.matchedCount === 0) throw new ApiError(404, "Component not found.")
+            return send(response, 200, { message: "Component updated." })
+          }
+          if (request.method === "DELETE") {
+            const result = await componentCollection.deleteOne({ id })
+            if (result.deletedCount === 0) throw new ApiError(404, "Component not found.")
+            return send(response, 200, { message: "Component deleted." })
+          }
         }
         if (request.method === "GET" && url.pathname === "/api/admin/settings") {
           return send(response, 200, { database: databaseName, sessionExpiresInHours: 8 })

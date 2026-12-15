@@ -20,11 +20,12 @@ import {
   type AdminUser,
   type SupportQuery,
 } from "./adminApi"
+import CatalogueAdmin from "./catalogue/CatalogueAdmin"
 
-type Section = "Dashboard" | "Users / Students" | "Orders" | "Queries / Messages" | "Products" | "Settings"
+type Section = "Dashboard" | "Users / Students" | "Orders" | "Queries / Messages" | "Products" | "Catalogue" | "Settings"
 type UserDetail = { student: AdminUser; orders: AdminOrder[]; queries: SupportQuery[] }
 
-const sections: Section[] = ["Dashboard", "Users / Students", "Orders", "Queries / Messages", "Products", "Settings"]
+const sections: Section[] = ["Dashboard", "Users / Students", "Orders", "Queries / Messages", "Products", "Catalogue", "Settings"]
 const orderStatuses = ["Pending", "Processing", "Shipped", "Delivered"]
 const queryStatuses = ["Open", "In Progress", "Answered", "Closed"]
 const blankProduct: Omit<AdminProduct, "id"> = {
@@ -398,6 +399,10 @@ export default function AdminPanel() {
               {!filteredProducts.length && <tr><td colSpan={7} className="admin-empty">No products found.</td></tr>}
             </tbody></table></div>
           </section>
+        )}
+
+        {section === "Catalogue" && (
+          <section className="admin-panel"><CatalogueAdmin /></section>
         )}
 
         {section === "Settings" && (
