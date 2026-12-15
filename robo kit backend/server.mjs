@@ -375,6 +375,13 @@ export function createApiServer() {
 
     try {
       if (await serveFrontend(request, response, url.pathname)) return
+      const withVerifiedBom = async (item) => {
+        if (!item || item.bomVerified !== true) return item
+        const bom = await database.collection("projectBoms").findOne(
+          { projectId: item.id, verified: true }, { projection: { _id: 0 } },
+        )
+        return bom && Array.isArray(bom.items) ? { ...item, suggestedComponents: bom.items } : item
+      }
       if (request.method === "GET" && url.pathname === "/api/health") {
         await database.command({ ping: 1 })
         return send(response, 200, { status: "ok", database: "connected" })
@@ -389,7 +396,8 @@ export function createApiServer() {
       if (request.method === "GET" && url.pathname === "/api/academic/projects") {
         const items = await database.collection("academicProjects")
           .find({}, { projection: { _id: 0, createdAt: 0 } }).sort({ id: 1 }).toArray()
-        return send(response, 200, filterCatalogue(items, url.searchParams, ["displayName", "sourceName", "grade", "category"]))
+        const hydrated = await Promise.all(items.map(withVerifiedBom))
+        return send(response, 200, filterCatalogue(hydrated, url.searchParams, ["displayName", "sourceName", "grade", "category"]))
       }
       const academicMatch = url.pathname.match(/^\/api\/academic\/projects\/(\d+)$/)
       if (request.method === "GET" && academicMatch) {
@@ -397,7 +405,7 @@ export function createApiServer() {
           { id: Number(academicMatch[1]) }, { projection: { _id: 0, createdAt: 0 } },
         )
         if (!item) throw new ApiError(404, "Academic project not found.")
-        return send(response, 200, item)
+        return send(response, 200, await withVerifiedBom(item))
       }
       if (request.method === "GET" && url.pathname === "/api/components") {
         const items = await database.collection("components")

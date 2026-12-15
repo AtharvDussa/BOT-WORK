@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   academicProjects,
   componentProducts,
@@ -12,6 +12,19 @@ import "../catalogue.css"
 
 const money = (n: number | null) =>
   n === null ? "Contact for Pricing" : `₹${n.toLocaleString("en-IN")}`
+
+const apiBase = import.meta.env.VITE_API_URL || "https://bot-work-production-44c5.up.railway.app"
+
+async function loadCatalogue<T>(path: string, fallback: T[]): Promise<T[]> {
+  try {
+    const response = await fetch(`${apiBase}/api${path}`)
+    if (!response.ok) return fallback
+    const data = await response.json()
+    return Array.isArray(data) && data.length ? data as T[] : fallback
+  } catch {
+    return fallback
+  }
+}
 
 type CartLine = { id: string; name: string; price: number | null; quantity: number; image: string }
 
@@ -133,9 +146,13 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 export function AcademicCatalogue({ notify }: { notify: (message: string) => void }) {
+  const [projects, setProjects] = useState<AcademicProject[]>(academicProjects)
   const [selected, setSelected] = useState<AcademicProject | null>(null)
   const [enquiry, setEnquiry] = useState<string | null>(null)
   const [cartOpen, setCartOpen] = useState(false)
+  useEffect(() => {
+    void loadCatalogue<AcademicProject>("/academic/projects", academicProjects).then(setProjects)
+  }, [])
   const [search, setSearch] = useState("")
   const [grade, setGrade] = useState("All Grades")
   const [difficulty, setDifficulty] = useState("All Levels")
@@ -143,7 +160,7 @@ export function AcademicCatalogue({ notify }: { notify: (message: string) => voi
   const [sort, setSort] = useState("Recommended")
 
   const list = useMemo(() => {
-    let result = academicProjects.filter((project) => {
+    let result = projects.filter((project) => {
       const q = search.trim().toLowerCase()
       return (
         (!q || `${project.displayName} ${project.sourceName} ${project.grade}`.toLowerCase().includes(q)) &&
@@ -157,7 +174,7 @@ export function AcademicCatalogue({ notify }: { notify: (message: string) => voi
     if (sort === "Name: A to Z") result = [...result].sort((a, b) => a.displayName.localeCompare(b.displayName))
     if (sort === "Grade") result = [...result].sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade))
     return result
-  }, [search, grade, difficulty, category, sort])
+  }, [projects, search, grade, difficulty, category, sort])
 
   if (selected) {
     return <ProjectDetail project={selected} onBack={() => setSelected(null)} notify={notify} onEnquire={setEnquiry} onCart={() => setCartOpen(true)} />
@@ -191,7 +208,7 @@ export function AcademicCatalogue({ notify }: { notify: (message: string) => voi
         </select>
       </div>
 
-      <div className="cat-count">{list.length} of {academicProjects.length} projects</div>
+      <div className="cat-count">{list.length} of {projects.length} projects</div>
       {list.length === 0 ? (
         <div className="cat-empty">No projects match those filters. Try a different grade or search term.</div>
       ) : (
@@ -250,6 +267,7 @@ export function ProjectDetail({
   const [variant, setVariant] = useState<"standard" | "3d">("standard")
   const [tab, setTab] = useState("Overview")
   const activePrice = variant === "3d" && project.threeDPrice !== null ? project.threeDPrice : project.price
+  const bomVerified = project.bomVerified === true
   const bomTotal = project.suggestedComponents.reduce((sum, item) => sum + (item.unitPrice || 0) * item.quantity, 0)
   const related = academicProjects.filter((p) => p.grade === project.grade && p.id !== project.id).slice(0, 4)
   const tabs = ["Overview", "How It Works", "Required Components", "Technical Specifications", "Learning Outcomes", "Project Images", "Related Projects", "FAQ"]
@@ -311,19 +329,23 @@ export function ProjectDetail({
         {tab === "Required Components" && (
           <>
             <h2>Bill of Materials</h2>
-            <div className="cat-warning">Suggested Components – Requires Verification. This is not the official project BOM and the subtotal is not the official manufacturing cost.</div>
+            {bomVerified ? (
+              <div className="cat-warning">Verified BOM — approved by the administration team.</div>
+            ) : (
+              <div className="cat-warning">Suggested Components – Requires Verification. This is not the official project BOM.</div>
+            )}
             <table className="cat-table">
-              <thead><tr><th>Component</th><th>Quantity</th><th>Unit price</th><th>Total</th></tr></thead>
+              <thead><tr><th>Component</th><th>Quantity</th><th>Unit price</th>{bomVerified && <th>Total</th>}</tr></thead>
               <tbody>
                 {project.suggestedComponents.map((item, index) => (
                   <tr key={index}>
                     <td>{item.name}</td><td>{item.quantity}</td><td>{money(item.unitPrice)}</td>
-                    <td>{money((item.unitPrice || 0) * item.quantity)}</td>
+                    {bomVerified && <td>{money((item.unitPrice || 0) * item.quantity)}</td>}
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="cat-note">Component cost calculator (suggested): {money(bomTotal)}. Verified BOMs are published by administrators only.</p>
+            {bomVerified && <p className="cat-note">Verified component cost: {money(bomTotal)}.</p>}
           </>
         )}
         {tab === "Technical Specifications" && (
@@ -374,17 +396,21 @@ export function ProjectDetail({
 }
 
 export function ComponentsStore({ notify }: { notify: (message: string) => void }) {
+  const [components, setComponents] = useState<ComponentProduct[]>(componentProducts)
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("All Categories")
   const [minPrice, setMinPrice] = useState("")
   const [maxPrice, setMaxPrice] = useState("")
   const [sort, setSort] = useState("Recommended")
+  useEffect(() => {
+    void loadCatalogue<ComponentProduct>("/components", componentProducts).then(setComponents)
+  }, [])
   const [enquiry, setEnquiry] = useState<string | null>(null)
   const [cartOpen, setCartOpen] = useState(false)
   const [quantities, setQuantities] = useState<Record<number, number>>({})
 
   const list = useMemo(() => {
-    let result = componentProducts.filter((item) => {
+    let result = components.filter((item) => {
       const q = search.trim().toLowerCase()
       const price = item.price ?? 0
       return (!q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)) &&
@@ -397,7 +423,7 @@ export function ComponentsStore({ notify }: { notify: (message: string) => void 
     if (sort === "Name: A to Z") result = [...result].sort((a, b) => a.name.localeCompare(b.name))
     if (sort === "Category") result = [...result].sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name))
     return result
-  }, [search, category, minPrice, maxPrice, sort])
+  }, [components, search, category, minPrice, maxPrice, sort])
 
   return (
     <main className="cat-page container">
@@ -421,7 +447,7 @@ export function ComponentsStore({ notify }: { notify: (message: string) => void 
           <option>Recommended</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Name: A to Z</option><option>Category</option>
         </select>
       </div>
-      <div className="cat-count">{list.length} of {componentProducts.length} components</div>
+      <div className="cat-count">{list.length} of {components.length} components</div>
       {list.length === 0 ? (
         <div className="cat-empty">No components found. Try clearing a filter.</div>
       ) : (
