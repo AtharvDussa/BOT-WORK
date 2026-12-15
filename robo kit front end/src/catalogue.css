@@ -28,6 +28,7 @@
 .cat-card-actions .btn{min-height:40px;padding:0 13px;font-size:11px;flex:1}
 .cat-link{border:0;background:transparent;color:var(--orange-dark);font-weight:800;font-size:12px;padding:4px 0;text-align:left}
 .cat-link:hover{text-decoration:underline}
+.cat-link:disabled,.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 .cat-empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);background:var(--surface)}
 .cat-back{border:0;background:none;color:var(--orange-dark);font-weight:800;font-size:13px;padding:0;margin-bottom:20px}
 .cat-detail{display:grid;grid-template-columns:1.3fr .7fr;gap:26px;align-items:start}

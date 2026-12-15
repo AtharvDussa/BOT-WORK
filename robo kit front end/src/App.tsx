@@ -4,7 +4,7 @@ import { createInvoicePdf } from "./invoicePdf"
 import { createOrder, getOrders, getProducts, login as authenticateStudent, requestPasswordReset, resetPassword, verifyGoogleStudent, type ApiOrder, type ApiProject } from "./api"
 import { getStudentQueries, submitStudentQuery, type SupportQuery } from "./adminApi"
 import AdminPanel from "./AdminPanel"
-import { AcademicCatalogue, ComponentsStore } from "./catalogue/CatalogueViews"
+import { AcademicCatalogue, ComponentsStore, clearCatalogueCart, type CatalogueCartLine } from "./catalogue/CatalogueViews"
 
 type Page = "landing" | "login" | "verify" | "invalid" | "reset-password" | "home" | "projects" | "interesting" | "academic" | "components" | "details" | "cart" | "checkout" | "payment" | "processing" | "success" | "failed" | "pending" | "invoice" | "orders" | "order-detail" | "profile" | "admin" | "design-system" | "help"
 type Project = ApiProject
@@ -972,8 +972,9 @@ export default function App() {
       setResetPasswordPending(false)
     }
   }
-  const selected = projects.find((p) => p.id === selectedId) || projects[0]
-  const relatedProjects = projects
+  const legacyProjects = useMemo(() => projects.filter((project) => !project.catalogueOnly), [projects])
+  const selected = legacyProjects.find((p) => p.id === selectedId) || legacyProjects[0]
+  const relatedProjects = legacyProjects
     .filter((project) => project.id !== selected.id)
     .sort(
       (first, second) =>
@@ -1017,15 +1018,49 @@ export default function App() {
         i.id === id ? { ...i, quantity: Math.max(1, amount) } : i,
       ),
     )
+
+  const moveCatalogueCartToCheckout = (lines: CatalogueCartLine[]) => {
+    if (!authenticated) {
+      notify("Please sign in before proceeding to checkout.")
+      navigate("login")
+      return
+    }
+    const mapped = lines.flatMap((line) => {
+      if (line.price === null) return []
+      if (line.productId) return [{ id: line.productId, quantity: line.quantity }]
+      const match = line.id.match(/^(project|component)-(\d+)(?:-(standard|3d))?$/)
+      if (!match) return []
+      const sourceId = Number(match[2])
+      if (match[1] === "component") return [{ id: 12000 + sourceId, quantity: line.quantity }]
+      return [{ id: match[3] === "3d" ? 11000 + sourceId : 10000 + sourceId, quantity: line.quantity }]
+    })
+    if (!mapped.length) {
+      notify("Your catalogue cart is empty or needs pricing confirmation.")
+      return
+    }
+    setCart((current) => {
+      const next = [...current]
+      for (const line of mapped) {
+        const index = next.findIndex((item) => item.id === line.id)
+        if (index >= 0) next[index] = { ...next[index], quantity: next[index].quantity + line.quantity }
+        else next.push(line)
+      }
+      return next
+    })
+    clearCatalogueCart()
+    notify(`${mapped.reduce((sum, line) => sum + line.quantity, 0)} catalogue item(s) moved to your cart.`)
+    navigate("cart")
+  }
+
   const openProject = (id: number) => {
-    if (!authenticated || !projects.some((p) => p.id === id)) return
+    if (!authenticated || !legacyProjects.some((p) => p.id === id)) return
     setSelectedId(id)
     setQuantity(1)
     setTab("Overview")
     navigate("details")
   }
   const filtered = useMemo(() => {
-    let list = projects.filter(
+    let list = legacyProjects.filter(
       (p) =>
         p.name.toLowerCase().includes(query.toLowerCase()) ||
         p.category.toLowerCase().includes(query.toLowerCase()),
@@ -1043,7 +1078,7 @@ export default function App() {
     if (sort === "Price: High to Low") list.sort((a, b) => b.price - a.price)
     if (sort === "Newest") list.reverse()
     return list
-  }, [query, category, difficulty, gradeFilter, sort, page, profileGrade])
+  }, [legacyProjects, query, category, difficulty, gradeFilter, sort, page, profileGrade])
   useEffect(() => {
     document.title = "Black Orange Talent — Build what you imagine"
     try {
@@ -1993,8 +2028,8 @@ export default function App() {
           </div>
         </main>
       )}
-      {page === "academic" && <AcademicCatalogue notify={notify} />}
-      {page === "components" && <ComponentsStore notify={notify} />}
+      {page === "academic" && <AcademicCatalogue notify={notify} onCheckout={moveCatalogueCartToCheckout} />}
+      {page === "components" && <ComponentsStore notify={notify} onCheckout={moveCatalogueCartToCheckout} />}
       {page === "details" && (
         <main className="container page-main">
           <div className="breadcrumbs">

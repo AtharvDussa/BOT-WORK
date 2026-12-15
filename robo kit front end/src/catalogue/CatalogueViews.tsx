@@ -26,7 +26,15 @@ async function loadCatalogue<T>(path: string, fallback: T[]): Promise<T[]> {
   }
 }
 
-type CartLine = { id: string; name: string; price: number | null; quantity: number; image: string }
+export type CatalogueCartLine = {
+  id: string
+  productId?: number
+  name: string
+  price: number | null
+  quantity: number
+  image: string
+}
+type CartLine = CatalogueCartLine
 
 const CART_KEY = "bot-catalogue-cart"
 function readCart(): CartLine[] {
@@ -39,6 +47,10 @@ function readCart(): CartLine[] {
 function saveCart(lines: CartLine[]) {
   localStorage.setItem(CART_KEY, JSON.stringify(lines))
   window.dispatchEvent(new CustomEvent("catalogue-cart", { detail: lines.length }))
+}
+export function clearCatalogueCart() {
+  localStorage.removeItem(CART_KEY)
+  window.dispatchEvent(new CustomEvent("catalogue-cart", { detail: 0 }))
 }
 function addLine(line: CartLine) {
   const lines = readCart()
@@ -103,8 +115,19 @@ function EnquiryModal({
   )
 }
 
-function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+function CartDrawer({
+  open,
+  onClose,
+  onCheckout,
+}: {
+  open: boolean
+  onClose: () => void
+  onCheckout: (lines: CatalogueCartLine[]) => void
+}) {
   const [lines, setLines] = useState<CartLine[]>(readCart)
+  useEffect(() => {
+    if (open) setLines(readCart())
+  }, [open])
   if (!open) return null
   const total = lines.reduce((sum, line) => sum + (line.price || 0) * line.quantity, 0)
   return (
@@ -137,7 +160,8 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
               </div>
             ))}
             <div className="cat-cart-total"><span>Estimated total</span><strong>{money(total)}</strong></div>
-            <p className="cat-note">Prices are indicative catalogue prices. Final order confirmation and payment are handled by the existing checkout team.</p>
+            <p className="cat-note">Your items will be moved to the main cart, where you can complete payment and place the order.</p>
+            <button className="btn btn-primary" onClick={() => { onCheckout(lines); onClose() }}>Proceed to Checkout</button>
           </>
         )}
       </aside>
@@ -145,7 +169,13 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   )
 }
 
-export function AcademicCatalogue({ notify }: { notify: (message: string) => void }) {
+export function AcademicCatalogue({
+  notify,
+  onCheckout,
+}: {
+  notify: (message: string) => void
+  onCheckout: (lines: CatalogueCartLine[]) => void
+}) {
   const [projects, setProjects] = useState<AcademicProject[]>(academicProjects)
   const [selected, setSelected] = useState<AcademicProject | null>(null)
   const [enquiry, setEnquiry] = useState<string | null>(null)
@@ -233,12 +263,14 @@ export function AcademicCatalogue({ notify }: { notify: (message: string) => voi
                 </div>
                 <button
                   className="cat-link"
+                  disabled={project.price === null}
+                  title={project.price === null ? "Contact for Pricing — please enquire" : undefined}
                   onClick={() => {
-                    addLine({ id: `project-${project.id}`, name: project.displayName, price: project.price, quantity: 1, image: project.image })
+                    addLine({ id: `project-${project.id}`, productId: 10000 + project.id, name: project.displayName, price: project.price, quantity: 1, image: project.image })
                     notify(`${project.displayName} added to your catalogue cart.`)
                   }}
                 >
-                  Add to Cart
+                  {project.price === null ? "Enquire for Pricing" : "Add to Cart"}
                 </button>
               </div>
             </article>
@@ -246,7 +278,7 @@ export function AcademicCatalogue({ notify }: { notify: (message: string) => voi
         </div>
       )}
       {enquiry && <EnquiryModal title={enquiry} onClose={() => setEnquiry(null)} notify={notify} />}
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} onCheckout={onCheckout} />
     </main>
   )
 }
@@ -298,11 +330,17 @@ export function ProjectDetail({
           )}
           <div className="cat-availability"><span className="cat-dot" /> {project.availability}</div>
           <div className="cat-buy-actions">
-            <button className="btn btn-primary" onClick={() => {
-              addLine({ id: `project-${project.id}-${variant}`, name: `${project.displayName}${variant === "3d" ? " (with 3D body)" : ""}`, price: activePrice, quantity: 1, image: project.image })
-              notify(`${project.displayName} added to your catalogue cart.`)
-              onCart()
-            }}>Add to Cart</button>
+            <button
+              className="btn btn-primary"
+              disabled={activePrice === null}
+              title={activePrice === null ? "Contact for Pricing — please enquire" : undefined}
+              onClick={() => {
+                const productId = variant === "3d" ? 11000 + project.id : 10000 + project.id
+                addLine({ id: `project-${project.id}-${variant}`, productId, name: `${project.displayName}${variant === "3d" ? " (with 3D body)" : ""}`, price: activePrice, quantity: 1, image: project.image })
+                notify(`${project.displayName} added to your catalogue cart.`)
+                onCart()
+              }}
+            >{activePrice === null ? "Enquire for Pricing" : "Add to Cart"}</button>
             <button className="btn btn-outline" onClick={() => onEnquire(project.displayName)}>Enquire Now</button>
           </div>
         </div>
@@ -395,7 +433,13 @@ export function ProjectDetail({
   )
 }
 
-export function ComponentsStore({ notify }: { notify: (message: string) => void }) {
+export function ComponentsStore({
+  notify,
+  onCheckout,
+}: {
+  notify: (message: string) => void
+  onCheckout: (lines: CatalogueCartLine[]) => void
+}) {
   const [components, setComponents] = useState<ComponentProduct[]>(componentProducts)
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("All Categories")
@@ -467,10 +511,15 @@ export function ComponentsStore({ notify }: { notify: (message: string) => void 
                     <button onClick={() => setQuantities((s) => ({ ...s, [item.id]: qty + 1 }))} aria-label="Increase quantity">+</button>
                   </div>
                   <div className="cat-card-actions">
-                    <button className="btn btn-primary" onClick={() => {
-                      addLine({ id: `component-${item.id}`, name: item.name, price: item.price, quantity: qty, image: logo })
-                      notify(`${item.name} × ${qty} added to your catalogue cart.`)
-                    }}>Add to Cart</button>
+                    <button
+                      className="btn btn-primary"
+                      disabled={item.price === null}
+                      title={item.price === null ? "Contact for Pricing — please enquire" : undefined}
+                      onClick={() => {
+                        addLine({ id: `component-${item.id}`, productId: 12000 + item.id, name: item.name, price: item.price, quantity: qty, image: logo })
+                        notify(`${item.name} × ${qty} added to your catalogue cart.`)
+                      }}
+                    >{item.price === null ? "Enquire for Pricing" : "Add to Cart"}</button>
                     <button className="btn btn-outline" onClick={() => setEnquiry(item.name)}>Enquire Now</button>
                   </div>
                 </div>
@@ -480,7 +529,7 @@ export function ComponentsStore({ notify }: { notify: (message: string) => void 
         </div>
       )}
       {enquiry && <EnquiryModal title={enquiry} onClose={() => setEnquiry(null)} notify={notify} />}
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} onCheckout={onCheckout} />
     </main>
   )
 }

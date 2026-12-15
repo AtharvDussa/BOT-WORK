@@ -52,6 +52,50 @@ const projects = [
   { id: 8, name: "Sensor Lab Pro", description: "Experiment with motion, light, and sound sensors.", price: 1899, grade: "Grade 9", difficulty: "Advanced", category: "IoT", time: "6–8 hours", image: "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=85", accent: "sky", stock: 7 },
 ]
 
+const componentCatalogueImage = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220"><rect width="300" height="220" fill="#f4f5f8"/><rect x="86" y="56" width="128" height="108" rx="12" fill="#171a26"/><rect x="104" y="74" width="92" height="72" rx="6" fill="#f4a24b"/><text x="150" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="800" fill="#171a26">BOT</text></svg>',
+)
+
+// These are purchasable mirrors of the catalogue items. High IDs keep them separate
+// from the original eight demo kits, and catalogueOnly hides them from the legacy grid.
+const catalogueProducts = [
+  ...catalogueSeed.academicProjects.flatMap((item) => {
+    const shared = {
+      description: item.description,
+      grade: item.grade,
+      difficulty: item.difficulty,
+      category: item.category,
+      time: "Self-paced",
+      image: item.image,
+      accent: "orange",
+      catalogueOnly: true,
+      sourceType: "academic-project",
+      sourceId: item.id,
+      stock: 1000,
+    }
+    return [
+      ...(item.price === null ? [] : [{ ...shared, id: 10000 + item.id, name: item.displayName, price: item.price }]),
+      ...(item.threeDPrice === null ? [] : [{ ...shared, id: 11000 + item.id, name: `${item.displayName} (with 3D body)`, price: item.threeDPrice }]),
+    ]
+  }),
+  ...catalogueSeed.components.filter((item) => item.price !== null).map((item) => ({
+    id: 12000 + item.id,
+    name: item.name,
+    description: item.description,
+    price: item.price,
+    grade: "All Grades",
+    difficulty: "Beginner",
+    category: item.category,
+    time: "Self-paced",
+    image: componentCatalogueImage,
+    accent: "orange",
+    catalogueOnly: true,
+    sourceType: "component",
+    sourceId: item.id,
+    stock: 1000,
+  })),
+]
+
 async function connectDatabase() {
   await mongoClient.connect()
   database = mongoClient.db(databaseName)
@@ -78,7 +122,7 @@ async function connectDatabase() {
   ])
 
   await Promise.all(
-    projects.map(({ stock, ...product }) =>
+    [...projects, ...catalogueProducts].map(({ stock, ...product }) =>
       productsCollection.updateOne(
         { id: product.id },
         { $setOnInsert: { ...product, stock, createdAt: new Date() } },

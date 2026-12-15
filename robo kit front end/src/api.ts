@@ -10,6 +10,7 @@ export type ApiProject = {
   image: string
   accent: string
   stock: number
+  catalogueOnly?: boolean
   components?: string[]
   generic?: boolean
 }
