@@ -97,8 +97,4 @@
 @media(max-width:650px){.cat-page{padding-top:28px}.cat-grid,.cat-grid.compact,.cat-grid.small,.cat-filters{grid-template-columns:1fr}.cat-hero h1{font-size:32px}.cat-tabs{justify-content:flex-start}.cat-panel{padding:16px}}
 
 .cat-card.component .cat-card-media{height:190px;background:#fff;padding:10px}
-.cat-card.component .cat-card-media img{object-fit:contain;background:#fff}
-.cat-card-media-gallery{display:flex;flex-direction:column;gap:8px;height:auto !important;min-height:190px}
-.cat-card-media-gallery .cat-img-main{width:100%;height:150px;object-fit:contain;background:#fff;display:block;border-radius:10px}
-.cat-card-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.cat-card-thumbs img{width:100%;height:58px;object-fit:contain;background:#fff;border:1px solid #ececec;border-radius:8px;display:block}
+.cat-card.component .cat-card-media img{width:100%;height:100%;object-fit:contain;background:#fff}
