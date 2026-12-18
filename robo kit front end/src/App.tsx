@@ -2486,6 +2486,14 @@ export default function App() {
               <Button type="submit" className="full-width checkout-button">
                 Continue to Payment <Icon name="arrow" size={18} />
               </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="full-width checkout-back"
+                onClick={() => navigate("cart")}
+              >
+                <Icon name="left" size={18} /> Back to Cart
+              </Button>
               <p className="secure-line">
                 <Icon name="shield" size={15} /> Your details are securely
                 protected
@@ -2573,6 +2581,14 @@ export default function App() {
                 onClick={() => void submitOrder()}
               >
                 {isCashOnDelivery ? "Place order" : paymentMethod === "QR Code" ? "Process demo payment" : `Pay ${money(total)}`} <Icon name="arrow" size={18} />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="full-width checkout-back"
+                onClick={() => navigate("checkout")}
+              >
+                <Icon name="left" size={18} /> Back to Details
               </Button>
               <div className="payment-test-links">
                 <button onClick={() => navigate("failed")}>
@@ -2728,6 +2744,9 @@ export default function App() {
                   onClick={() => void submitOrder()}
                 >
                   Check Payment Status <Icon name="arrow" size={17} />
+                </Button>
+                <Button variant="outline" onClick={() => navigate("payment")}>
+                  <Icon name="left" size={17} /> Back to Payment
                 </Button>
                 <button
                   className="text-link"

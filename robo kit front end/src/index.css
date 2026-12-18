@@ -187,3 +187,5 @@ html[data-theme="dark"] .payment-demo-note{background:#192230;color:var(--muted)
   .dashboard-art-frame{width:min(82%,320px);height:82%;transform:rotate(-3deg)}
   .art-sticker.sticker-two{right:8px;transform:none}
 }
+
+.checkout-back{margin-top:10px}
