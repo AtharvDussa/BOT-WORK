@@ -42,6 +42,16 @@ export default function CatalogueAdmin() {
 
   useEffect(() => { void load() }, [load])
 
+  const componentEditorOpen = componentDraft !== null
+  useEffect(() => {
+    if (!componentEditorOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setComponentDraft(null)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [componentEditorOpen])
+
   const run = async (task: () => Promise<unknown>, message: string) => {
     try { await task(); setNotice(message); setError(""); await load() }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Request failed.") }
@@ -126,22 +136,27 @@ export default function CatalogueAdmin() {
             </tbody>
           </table>
           {componentDraft && (
-            <div className="cat-modal-inline">
-              <h3>{componentDraft.id ? "Edit" : "Add"} component</h3>
-              <div className="cat-inline-grid">
-                <label>Name<input value={componentDraft.name} onChange={(e) => setComponentDraft({ ...componentDraft, name: e.target.value })} /></label>
-                <label>Category<input value={componentDraft.category} onChange={(e) => setComponentDraft({ ...componentDraft, category: e.target.value })} /></label>
-                <label>Price<input type="number" value={componentDraft.price ?? ""} onChange={(e) => setComponentDraft({ ...componentDraft, price: e.target.value === "" ? null : Number(e.target.value) })} /></label>
-                <label>Availability<input value={componentDraft.availability} onChange={(e) => setComponentDraft({ ...componentDraft, availability: e.target.value })} /></label>
-                <label className="wide">Image URL<input value={componentDraft.image || ""} onChange={(e) => setComponentDraft({ ...componentDraft, image: e.target.value })} placeholder="/catalogue/components/your-image.jpg" /></label>
-                <label className="wide">Description<textarea rows={2} value={componentDraft.description} onChange={(e) => setComponentDraft({ ...componentDraft, description: e.target.value })} /></label>
+            <div className="cat-modal-backdrop" role="presentation" onClick={() => setComponentDraft(null)}>
+              <div className="cat-modal cat-modal-form" role="dialog" aria-modal="true" aria-label={componentDraft.id ? "Edit component" : "Add component"} onClick={(e) => e.stopPropagation()}>
+                <button className="cat-modal-close" onClick={() => setComponentDraft(null)} aria-label="Close component editor">×</button>
+                <h3>{componentDraft.id ? "Edit" : "Add"} component</h3>
+                <div className="cat-inline-grid">
+                  <label>Name<input value={componentDraft.name} onChange={(e) => setComponentDraft({ ...componentDraft, name: e.target.value })} /></label>
+                  <label>Category<input value={componentDraft.category} onChange={(e) => setComponentDraft({ ...componentDraft, category: e.target.value })} /></label>
+                  <label>Price<input type="number" value={componentDraft.price ?? ""} onChange={(e) => setComponentDraft({ ...componentDraft, price: e.target.value === "" ? null : Number(e.target.value) })} /></label>
+                  <label>Availability<input value={componentDraft.availability} onChange={(e) => setComponentDraft({ ...componentDraft, availability: e.target.value })} /></label>
+                  <label className="wide">Image URL<input value={componentDraft.image || ""} onChange={(e) => setComponentDraft({ ...componentDraft, image: e.target.value })} placeholder="/catalogue/components/your-image.jpg" /></label>
+                  <label className="wide">Description<textarea rows={2} value={componentDraft.description} onChange={(e) => setComponentDraft({ ...componentDraft, description: e.target.value })} /></label>
+                </div>
+                <div className="cat-modal-actions">
+                  <button className="btn btn-primary" onClick={() => void run(async () => {
+                    const { id, ...body } = componentDraft
+                    await adminRequest(id ? `/admin/components/${id}` : "/admin/components", token, { method: id ? "PUT" : "POST", body: JSON.stringify(body) })
+                    setComponentDraft(null)
+                  }, "Component saved.")}>Save component</button>
+                  <button className="btn btn-outline" onClick={() => setComponentDraft(null)}>Cancel</button>
+                </div>
               </div>
-              <button className="btn btn-primary" onClick={() => void run(async () => {
-                const { id, ...body } = componentDraft
-                await adminRequest(id ? `/admin/components/${id}` : "/admin/components", token, { method: id ? "PUT" : "POST", body: JSON.stringify(body) })
-                setComponentDraft(null)
-              }, "Component saved.")}>Save component</button>
-              <button className="btn btn-outline" onClick={() => setComponentDraft(null)}>Cancel</button>
             </div>
           )}
         </>

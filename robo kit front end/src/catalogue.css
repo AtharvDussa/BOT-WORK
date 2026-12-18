@@ -88,6 +88,10 @@
 .cat-inline-grid label,.cat-admin>div>label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:800;color:var(--muted)}
 .cat-inline-grid .wide{grid-column:1/-1}
 .cat-modal-inline textarea{font-family:ui-monospace,monospace;font-size:11px}
+.cat-modal-form{width:min(100%,620px);max-height:88vh;overflow:auto;padding-right:30px}
+.cat-modal-form h3{padding-right:28px}
+.cat-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.cat-modal-actions .btn{min-height:40px;font-size:12px}
 @media(max-width:1080px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cat-filters{grid-template-columns:repeat(3,1fr)}.cat-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.cat-detail{grid-template-columns:1fr}.cat-buy{position:static}.cat-filters{position:static;grid-template-columns:1fr 1fr}.cat-hero{align-items:flex-start;flex-direction:column}}
 @media(max-width:650px){.cat-page{padding-top:28px}.cat-grid,.cat-grid.compact,.cat-grid.small,.cat-filters{grid-template-columns:1fr}.cat-hero h1{font-size:32px}.cat-tabs{justify-content:flex-start}.cat-panel{padding:16px}}
