@@ -148,6 +148,41 @@ async function connectDatabase() {
       ),
     ),
   ])
+
+  // One-time image backfill for catalogues seeded before local imagery was added.
+  // Legacy projects hold remote placeholder URLs and legacy components have no image
+  // fields at all. Presence of `images` on seeded components acts as the migration
+  // marker, so this image-only update runs once and never overwrites names, prices,
+  // specifications, or images an admin customises afterwards.
+  const seededComponentIds = catalogueSeed.components.map((item) => item.id)
+  const needsImageBackfill = await componentCollection.countDocuments({
+    id: { $in: seededComponentIds },
+    images: { $exists: false },
+  })
+  if (needsImageBackfill > 0) {
+    await Promise.all([
+      ...catalogueSeed.academicProjects.flatMap((item) => [
+        academicCollection.updateOne(
+          { id: item.id },
+          { $set: { image: item.image } },
+        ),
+        productsCollection.updateOne(
+          { id: 10000 + item.id },
+          { $set: { image: item.image } },
+        ),
+        productsCollection.updateOne(
+          { id: 11000 + item.id },
+          { $set: { image: item.image } },
+        ),
+      ]),
+      ...catalogueSeed.components.map((item) =>
+        componentCollection.updateOne(
+          { id: item.id },
+          { $set: { image: item.image, images: item.images } },
+        ),
+      ),
+    ])
+  }
 }
 
 function send(response, status, payload) {

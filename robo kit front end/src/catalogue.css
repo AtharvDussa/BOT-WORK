@@ -1,4 +1,4 @@
-/* Isolated styling for the Academic Projects + Component Store extension. */
+﻿/* Isolated styling for the Academic Projects + Component Store extension. */
 .cat-page{padding:42px 0 70px;min-height:70vh}
 .cat-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .cat-hero h1{font-size:clamp(32px,5vw,52px);margin:10px 0 12px}
@@ -91,3 +91,10 @@
 @media(max-width:1080px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cat-filters{grid-template-columns:repeat(3,1fr)}.cat-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.cat-detail{grid-template-columns:1fr}.cat-buy{position:static}.cat-filters{position:static;grid-template-columns:1fr 1fr}.cat-hero{align-items:flex-start;flex-direction:column}}
 @media(max-width:650px){.cat-page{padding-top:28px}.cat-grid,.cat-grid.compact,.cat-grid.small,.cat-filters{grid-template-columns:1fr}.cat-hero h1{font-size:32px}.cat-tabs{justify-content:flex-start}.cat-panel{padding:16px}}
+
+.cat-card.component .cat-card-media{height:190px;background:#fff;padding:10px}
+.cat-card.component .cat-card-media img{object-fit:contain;background:#fff}
+.cat-card-media-gallery{display:flex;flex-direction:column;gap:8px;height:auto !important;min-height:190px}
+.cat-card-media-gallery .cat-img-main{width:100%;height:150px;object-fit:contain;background:#fff;display:block;border-radius:10px}
+.cat-card-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cat-card-thumbs img{width:100%;height:58px;object-fit:contain;background:#fff;border:1px solid #ececec;border-radius:8px;display:block}

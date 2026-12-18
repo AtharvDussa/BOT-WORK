@@ -109,7 +109,7 @@ export default function CatalogueAdmin() {
 
       {tab === "components" && (
         <>
-          <button className="btn btn-primary" onClick={() => setComponentDraft({ id: 0, name: "", category: "Other Electronic Components", price: null, description: "", specifications: [], availability: "In Stock" })}>Add component</button>
+          <button className="btn btn-primary" onClick={() => setComponentDraft({ id: 0, name: "", category: "Other Electronic Components", price: null, description: "", specifications: [], availability: "In Stock", image: "" })}>Add component</button>
           <table className="cat-table">
             <thead><tr><th>Component</th><th>Category</th><th>Price</th><th>Availability</th><th>Actions</th></tr></thead>
             <tbody>
@@ -133,6 +133,7 @@ export default function CatalogueAdmin() {
                 <label>Category<input value={componentDraft.category} onChange={(e) => setComponentDraft({ ...componentDraft, category: e.target.value })} /></label>
                 <label>Price<input type="number" value={componentDraft.price ?? ""} onChange={(e) => setComponentDraft({ ...componentDraft, price: e.target.value === "" ? null : Number(e.target.value) })} /></label>
                 <label>Availability<input value={componentDraft.availability} onChange={(e) => setComponentDraft({ ...componentDraft, availability: e.target.value })} /></label>
+                <label className="wide">Image URL<input value={componentDraft.image || ""} onChange={(e) => setComponentDraft({ ...componentDraft, image: e.target.value })} placeholder="/catalogue/components/your-image.jpg" /></label>
                 <label className="wide">Description<textarea rows={2} value={componentDraft.description} onChange={(e) => setComponentDraft({ ...componentDraft, description: e.target.value })} /></label>
               </div>
               <button className="btn btn-primary" onClick={() => void run(async () => {

@@ -10,7 +10,7 @@ export type AcademicProject = {
 }
 export type ComponentProduct = {
   id: number; name: string; category: string; price: number | null
-  description: string; specifications: string[]; availability: string
+  description: string; specifications: string[]; availability: string; image?: string; images?: string[]
 }
 export const GRADES = ["LKG", "UKG", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10\u201312"]
 export const COMPONENT_CATEGORIES = ["Microcontrollers", "Chassis", "Sensors", "LEDs", "Resistors", "Batteries, Holders and Chargers", "Jumper Wires", "Buttons and Connectors", "Motors and Wheels", "Active Components", "Displays", "Communication Modules", "Power Supply", "Other Electronic Components"]
@@ -23,7 +23,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 230,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/paper-traffic-light.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on lkg learning kit for “Paper Light”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -72,7 +72,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 245,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/balloon-car.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on lkg learning kit for “Baloon Car”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -121,7 +121,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 300,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1603732551658-5fabbafa84eb?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/wooden-plane.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on lkg learning kit for “Wooden Plane”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -170,7 +170,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 790,
     "threeDPrice": 1235,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/ultrasonic-doorbell.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on lkg learning kit for “Doorbell”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -219,7 +219,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 455,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/amphibious-vehicle.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on lkg learning kit for “Amphibuous Vehicle”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -268,7 +268,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 245,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/earth-day-night-cycle.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on lkg learning kit for “Earth Day Night Cycle”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -317,7 +317,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 230,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/paper-traffic-light.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on ukg learning kit for “Paper Traffic Light”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -366,7 +366,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 540,
     "threeDPrice": 840,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/ping-pong-car.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on ukg learning kit for “Ping Pong Car ( Dancing Robot)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -415,7 +415,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 310,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/touch-activated-light.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on ukg learning kit for “Touch Activated Light”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -464,7 +464,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 215,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/3d-hologram.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on ukg learning kit for “3 D Hologram”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -513,7 +513,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 280,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/electronic-playdough.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on ukg learning kit for “Electronic Playdogh”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -562,7 +562,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 310,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/good-bad-food-detector.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on ukg learning kit for “Good food / Bad food detector”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -611,7 +611,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 370,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/wind-car.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Wind Car”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -660,7 +660,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 560,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/salt-water-lamp.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Salt Water lamp”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -709,7 +709,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 300,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/wind-turbine.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Wind Turbine”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -758,7 +758,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 235,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/musical-buzzer.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Musical Buzzer”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -795,7 +795,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 290,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/magnetic-fishing.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Magnet Fishing Game”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -844,7 +844,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 200,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/piezo-electricity-generator.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Piezo Elctricity Genrator (2)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -893,7 +893,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 235,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/simple-magnetic-motor.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Simple Magnetic Motor”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -948,7 +948,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 230,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1603732551658-5fabbafa84eb?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/magnetic-plane.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 1 learning kit for “Magnetic Plane”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -997,7 +997,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 380,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/motion-bot.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “Motion Bot”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1046,7 +1046,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 570,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/solar-car.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “Solar Car (Including Cell)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1095,7 +1095,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 190,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/touch-light.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “Touch light”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1144,7 +1144,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 265,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/solar-device.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “Solar Device ( light and fan)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1193,7 +1193,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1535,
     "threeDPrice": 2215,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/rc-mini-bus.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “RC mini Bus”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1242,7 +1242,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1400,
     "threeDPrice": 2145,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/rain-detector-device.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “Rain Detector Device”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1291,7 +1291,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 775,
     "threeDPrice": 1180,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/baking-soda-volcano.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “Baking Soda V olcano”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1340,7 +1340,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 325,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/magnetic-track-train.jpg",
     "difficulty": "Beginner",
     "description": "A hands-on grade 2 learning kit for “Magnetic Track Train”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1389,7 +1389,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 380,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/water-dispenser.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Water Dispenser”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1438,7 +1438,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 570,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/radio-based-mini-car.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Radio Based Mini Car”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1487,7 +1487,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 160,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/sensor-based-touch-light.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Sensor Based Touch Light”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1530,7 +1530,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 300,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/earthquake-alarm-using-vibration-sensor.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Earthquake Alarm”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1579,7 +1579,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 575,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/electronic-telegraphy.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Telegraph System”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1628,7 +1628,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 380,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/automatic-plant-watering-system.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Automatic Plant Watering System”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1677,7 +1677,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 245,
     "threeDPrice": 270,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/water-level-indicator.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Water Level Indicator”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1726,7 +1726,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 540,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1586920740142-346aea2a2124?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/tesla-coil.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 3 learning kit for “Tesla coil wireless energy”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1763,7 +1763,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 640,
     "threeDPrice": 860,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/lazer-security-system.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Lazer Security System”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1812,7 +1812,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 825,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/human-following-car.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Human/Object Following Car”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1861,7 +1861,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 850,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/motion-light-using-arduino.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Motion Light (Arduino)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1898,7 +1898,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 890,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/traffic-light-using-arduino.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Traffic Light Using Arduino”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1935,7 +1935,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1300,
     "threeDPrice": 1695,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/lifi.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Li-Fi Model”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -1984,7 +1984,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/intro-software-development.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Intro Software Development and Coding (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2033,7 +2033,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/portfolio.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Portfolio (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2082,7 +2082,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 280,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/pendulum-wave.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 4 learning kit for “Pendulum Wave”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2131,7 +2131,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 685,
     "threeDPrice": 980,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/smart-street-light.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Smart Street Light”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2180,7 +2180,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 825,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/light-following-car.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Light Following Car Using Arduino”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2217,7 +2217,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 970,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/ultrasonic-doorbell.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Home Automation (Ultrasonic Scale and Doorbell)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2254,7 +2254,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1310,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/servo-controller-using-joystick.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Servo Motor Control Using Joystick”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2309,7 +2309,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 890,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/electronic-dice.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Electronic Dice”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2358,7 +2358,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1155,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/dry-wet-waste-seperator.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Dry Wet Waste Seperator”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2407,7 +2407,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/web-calculator.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Web based Calculator (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2456,7 +2456,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/web-alarm.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 5 learning kit for “Web based Alarm (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2505,7 +2505,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1600,
     "threeDPrice": 1945,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/smart-parking.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 6 learning kit for “Smart Parking”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2554,7 +2554,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 2450,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/obstacle-avoiding-car.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 6 learning kit for “Obstacle Avoiding RoboCar”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2603,7 +2603,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1050,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/automatic-fire-extinguisher.jpg",
     "difficulty": "Advanced",
     "description": "A hands-on grade 6 learning kit for “Auto Fire Extinguisher (Arduino)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2640,7 +2640,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/color-separator.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 6 learning kit for “Color seperator (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2689,7 +2689,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/web-bounce-ball-game.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 6 learning kit for “Web based bounce ball game (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2738,7 +2738,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/ohms-law-experiment.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 6 learning kit for “Web based Ohms Law Experiment (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2787,7 +2787,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 270,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/centripetal-force.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 6 learning kit for “Centripetal Force”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2836,7 +2836,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1050,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/heartbeat-blinker.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 7 learning kit for “Heart Beat Blinker”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2885,7 +2885,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 3500,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/bt-spy-car.jpg",
     "difficulty": "Advanced",
     "description": "A hands-on grade 7 learning kit for “Spy RoboCar”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2934,7 +2934,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 830,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/gesture-based-led-control.jpg",
     "difficulty": "Advanced",
     "description": "A hands-on grade 7 learning kit for “Gesture Based LED Controls”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -2983,7 +2983,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/smart-medicine-reminder.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 7 learning kit for “Smart Medecine Reminder (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3032,7 +3032,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/python-game-space-invaders.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 7 learning kit for “Python game ( Space Iinvadors)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3081,7 +3081,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/snake-ladder-python.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 7 learning kit for “Snake Ladder Game using Python (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3130,7 +3130,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/scribble-canvas.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 7 learning kit for “Scribble canvas (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3179,7 +3179,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1185,
     "threeDPrice": 1290,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/real-time-enemy-tracker.jpg",
     "difficulty": "Advanced",
     "description": "A hands-on grade 8 learning kit for “Realtime Enemy Tracker”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3228,7 +3228,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 18999,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1603732551658-5fabbafa84eb?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/drone.jpg",
     "difficulty": "Advanced",
     "description": "A hands-on grade 8 learning kit for “Drone”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3277,7 +3277,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 4120,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1553408226-42ecf81a214c?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/fire-fighting-robo-car.jpg",
     "difficulty": "Advanced",
     "description": "A hands-on grade 8 learning kit for “Fire Fighting Robo Vehicle”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3326,7 +3326,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/virtual-mouse.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 8 learning kit for “Virtual Mouse (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3375,7 +3375,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/web-weather-monitoring.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 8 learning kit for “Web based Weather Monitoring System (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3424,7 +3424,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/super-mario-block-coding.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 8 learning kit for “Super Mario Using Block Coding (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3473,7 +3473,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1450,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1631378297854-185cff6b0986?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/stone-paper-scissor.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 9 learning kit for “Arduino Based Stone Paper Scissor”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3510,7 +3510,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 2800,
     "threeDPrice": 3305,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/otto-bot.jpg",
     "difficulty": "Advanced",
     "description": "A hands-on grade 9 learning kit for “OTTO BOT”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3559,7 +3559,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 2450,
     "threeDPrice": null,
     "category": "Electronics",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/smart-trolley.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 9 learning kit for “Smart Trolly”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3608,7 +3608,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/gesture-based-drawing.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 9 learning kit for “Gesture Based Drawing (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3657,7 +3657,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1649959168260-2eb9702d7b69?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/face-detected-attendance.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 9 learning kit for “Face Detected Attendance Software (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3706,7 +3706,7 @@ export const academicProjects: AcademicProject[] = [
     "price": null,
     "threeDPrice": null,
     "category": "Software",
-    "image": "https://images.unsplash.com/photo-1577962144759-8dec6b55c952?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/block-code-game.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 9 learning kit for “Block Code Game (Software Project)”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3755,7 +3755,7 @@ export const academicProjects: AcademicProject[] = [
     "price": 1649,
     "threeDPrice": null,
     "category": "Robotics",
-    "image": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?auto=format&fit=crop&w=900&q=80",
+    "image": "/catalogue/projects/bot-stem-kit.jpg",
     "difficulty": "Intermediate",
     "description": "A hands-on grade 10–12 learning kit for “BOT STEM Learning Kit For IOT, AI, ML”. Students assemble the circuit and mechanism, observe the working principle, and connect the experiment to a real-world application.",
     "workingPrinciple": "The kit demonstrates how an input (sensor, switch, light or motion) is processed by the control circuit to drive an output such as a motor, LED, buzzer or display. Students learn the complete input → process → output chain through direct observation.",
@@ -3806,6 +3806,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Arduino UNO dip — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/arduino-uno-dip-1001-v1.jpg",
+    "images": ["/catalogue/components/arduino-uno-dip-1001-v1.jpg", "/catalogue/components/arduino-uno-dip-1001-v2.jpg", "/catalogue/components/arduino-uno-dip-1001-v3.jpg"]
   },
   {
     "id": 1002,
@@ -3815,6 +3819,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Arduino Nano solder — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/arduino-nano-solder-1002-v1.jpg",
+    "images": ["/catalogue/components/arduino-nano-solder-1002-v1.jpg", "/catalogue/components/arduino-nano-solder-1002-v2.jpg", "/catalogue/components/arduino-nano-solder-1002-v3.jpg"]
   },
   {
     "id": 1003,
@@ -3824,6 +3832,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Arduino UNO Cable 50cm — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/arduino-uno-cable-50cm-1003-v1.jpg",
+    "images": ["/catalogue/components/arduino-uno-cable-50cm-1003-v1.jpg", "/catalogue/components/arduino-uno-cable-50cm-1003-v2.jpg", "/catalogue/components/arduino-uno-cable-50cm-1003-v3.jpg"]
   },
   {
     "id": 1004,
@@ -3833,6 +3845,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Arduino Nano Cable 30 cm — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/arduino-nano-cable-30-cm-1004-v1.jpg",
+    "images": ["/catalogue/components/arduino-nano-cable-30-cm-1004-v1.jpg", "/catalogue/components/arduino-nano-cable-30-cm-1004-v2.jpg", "/catalogue/components/arduino-nano-cable-30-cm-1004-v3.jpg"]
   },
   {
     "id": 1005,
@@ -3842,6 +3858,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "ESP32with CAM — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/esp32with-cam-1005-v1.jpg",
+    "images": ["/catalogue/components/esp32with-cam-1005-v1.jpg", "/catalogue/components/esp32with-cam-1005-v2.jpg", "/catalogue/components/esp32with-cam-1005-v3.jpg"]
   },
   {
     "id": 1006,
@@ -3851,6 +3871,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "ESP32 Programming Board cam base — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/esp32-programming-board-cam-base-1006-v1.jpg",
+    "images": ["/catalogue/components/esp32-programming-board-cam-base-1006-v1.jpg", "/catalogue/components/esp32-programming-board-cam-base-1006-v2.jpg", "/catalogue/components/esp32-programming-board-cam-base-1006-v3.jpg"]
   },
   {
     "id": 1007,
@@ -3860,6 +3884,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "ESP32 Programming Cable — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/esp32-programming-cable-1007-v1.jpg",
+    "images": ["/catalogue/components/esp32-programming-cable-1007-v1.jpg", "/catalogue/components/esp32-programming-cable-1007-v2.jpg", "/catalogue/components/esp32-programming-cable-1007-v3.jpg"]
   },
   {
     "id": 1008,
@@ -3869,6 +3897,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Arduino Nano Expansion Board — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/arduino-nano-expansion-board-1008-v1.jpg",
+    "images": ["/catalogue/components/arduino-nano-expansion-board-1008-v1.jpg", "/catalogue/components/arduino-nano-expansion-board-1008-v2.jpg", "/catalogue/components/arduino-nano-expansion-board-1008-v3.jpg"]
   },
   {
     "id": 1009,
@@ -3878,6 +3910,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "L293D Motor Driver Shield — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/l293d-motor-driver-shield-1009-v1.jpg",
+    "images": ["/catalogue/components/l293d-motor-driver-shield-1009-v1.jpg", "/catalogue/components/l293d-motor-driver-shield-1009-v2.jpg", "/catalogue/components/l293d-motor-driver-shield-1009-v3.jpg"]
   },
   {
     "id": 1010,
@@ -3887,6 +3923,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "4WD made in india — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/4wd-made-in-india-1010-v1.jpg",
+    "images": ["/catalogue/components/4wd-made-in-india-1010-v1.jpg", "/catalogue/components/4wd-made-in-india-1010-v2.jpg", "/catalogue/components/4wd-made-in-india-1010-v3.jpg"]
   },
   {
     "id": 1011,
@@ -3896,6 +3936,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "2WD — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/2wd-1011-v1.jpg",
+    "images": ["/catalogue/components/2wd-1011-v1.jpg", "/catalogue/components/2wd-1011-v2.jpg", "/catalogue/components/2wd-1011-v3.jpg"]
   },
   {
     "id": 1012,
@@ -3905,6 +3949,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Soil Moisture Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/soil-moisture-sensor-1012-v1.jpg",
+    "images": ["/catalogue/components/soil-moisture-sensor-1012-v1.jpg", "/catalogue/components/soil-moisture-sensor-1012-v2.jpg", "/catalogue/components/soil-moisture-sensor-1012-v3.jpg"]
   },
   {
     "id": 1013,
@@ -3914,6 +3962,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Rain Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/rain-sensor-1013-v1.jpg",
+    "images": ["/catalogue/components/rain-sensor-1013-v1.jpg", "/catalogue/components/rain-sensor-1013-v2.jpg", "/catalogue/components/rain-sensor-1013-v3.jpg"]
   },
   {
     "id": 1014,
@@ -3923,6 +3975,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "PIR Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/pir-sensor-1014-v1.jpg",
+    "images": ["/catalogue/components/pir-sensor-1014-v1.jpg", "/catalogue/components/pir-sensor-1014-v2.jpg", "/catalogue/components/pir-sensor-1014-v3.jpg"]
   },
   {
     "id": 1015,
@@ -3932,6 +3988,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "IR Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/ir-sensor-1015-v1.jpg",
+    "images": ["/catalogue/components/ir-sensor-1015-v1.jpg", "/catalogue/components/ir-sensor-1015-v2.jpg", "/catalogue/components/ir-sensor-1015-v3.jpg"]
   },
   {
     "id": 1016,
@@ -3941,6 +4001,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "LDR Sensor 5mm — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/ldr-sensor-5mm-1016-v1.jpg",
+    "images": ["/catalogue/components/ldr-sensor-5mm-1016-v1.jpg", "/catalogue/components/ldr-sensor-5mm-1016-v2.jpg", "/catalogue/components/ldr-sensor-5mm-1016-v3.jpg"]
   },
   {
     "id": 1017,
@@ -3950,6 +4014,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "LDR Module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/ldr-module-1017-v1.jpg",
+    "images": ["/catalogue/components/ldr-module-1017-v1.jpg", "/catalogue/components/ldr-module-1017-v2.jpg", "/catalogue/components/ldr-module-1017-v3.jpg"]
   },
   {
     "id": 1018,
@@ -3959,6 +4027,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Ultrasonic Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/ultrasonic-sensor-1018-v1.jpg",
+    "images": ["/catalogue/components/ultrasonic-sensor-1018-v1.jpg", "/catalogue/components/ultrasonic-sensor-1018-v2.jpg", "/catalogue/components/ultrasonic-sensor-1018-v3.jpg"]
   },
   {
     "id": 1019,
@@ -3968,6 +4040,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Flame Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/flame-sensor-1019-v1.jpg",
+    "images": ["/catalogue/components/flame-sensor-1019-v1.jpg", "/catalogue/components/flame-sensor-1019-v2.jpg", "/catalogue/components/flame-sensor-1019-v3.jpg"]
   },
   {
     "id": 1020,
@@ -3977,6 +4053,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "RFID Reader & Tag — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/rfid-reader-tag-1020-v1.jpg",
+    "images": ["/catalogue/components/rfid-reader-tag-1020-v1.jpg", "/catalogue/components/rfid-reader-tag-1020-v2.jpg", "/catalogue/components/rfid-reader-tag-1020-v3.jpg"]
   },
   {
     "id": 1021,
@@ -3986,6 +4066,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Lazer Dot Diode — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/lazer-dot-diode-1021-v1.jpg",
+    "images": ["/catalogue/components/lazer-dot-diode-1021-v1.jpg", "/catalogue/components/lazer-dot-diode-1021-v2.jpg", "/catalogue/components/lazer-dot-diode-1021-v3.jpg"]
   },
   {
     "id": 1022,
@@ -3995,6 +4079,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Red led — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/red-led-1022-v1.jpg",
+    "images": ["/catalogue/components/red-led-1022-v1.jpg", "/catalogue/components/red-led-1022-v2.jpg", "/catalogue/components/red-led-1022-v3.jpg"]
   },
   {
     "id": 1023,
@@ -4004,6 +4092,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Yellow — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/yellow-1023-v1.jpg",
+    "images": ["/catalogue/components/yellow-1023-v1.jpg", "/catalogue/components/yellow-1023-v2.jpg", "/catalogue/components/yellow-1023-v3.jpg"]
   },
   {
     "id": 1024,
@@ -4013,6 +4105,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Green — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/green-1024-v1.jpg",
+    "images": ["/catalogue/components/green-1024-v1.jpg", "/catalogue/components/green-1024-v2.jpg", "/catalogue/components/green-1024-v3.jpg"]
   },
   {
     "id": 1025,
@@ -4022,6 +4118,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "White — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/white-1025-v1.jpg",
+    "images": ["/catalogue/components/white-1025-v1.jpg", "/catalogue/components/white-1025-v2.jpg", "/catalogue/components/white-1025-v3.jpg"]
   },
   {
     "id": 1026,
@@ -4031,6 +4131,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Blue — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/blue-1026-v1.jpg",
+    "images": ["/catalogue/components/blue-1026-v1.jpg", "/catalogue/components/blue-1026-v2.jpg", "/catalogue/components/blue-1026-v3.jpg"]
   },
   {
     "id": 1027,
@@ -4040,6 +4144,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "10mm white LED — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/10mm-white-led-1027-v1.jpg",
+    "images": ["/catalogue/components/10mm-white-led-1027-v1.jpg", "/catalogue/components/10mm-white-led-1027-v2.jpg", "/catalogue/components/10mm-white-led-1027-v3.jpg"]
   },
   {
     "id": 1028,
@@ -4049,6 +4157,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "BC547 Transistor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/bc547-transistor-1028-v1.jpg",
+    "images": ["/catalogue/components/bc547-transistor-1028-v1.jpg", "/catalogue/components/bc547-transistor-1028-v2.jpg", "/catalogue/components/bc547-transistor-1028-v3.jpg"]
   },
   {
     "id": 1029,
@@ -4058,6 +4170,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "1k 1 W ohm resistor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/1k-1-w-ohm-resistor-1029-v1.jpg",
+    "images": ["/catalogue/components/1k-1-w-ohm-resistor-1029-v1.jpg", "/catalogue/components/1k-1-w-ohm-resistor-1029-v2.jpg", "/catalogue/components/1k-1-w-ohm-resistor-1029-v3.jpg"]
   },
   {
     "id": 1030,
@@ -4067,6 +4183,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "2.2kohm Resistor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/2-2kohm-resistor-1030-v1.jpg",
+    "images": ["/catalogue/components/2-2kohm-resistor-1030-v1.jpg", "/catalogue/components/2-2kohm-resistor-1030-v2.jpg", "/catalogue/components/2-2kohm-resistor-1030-v3.jpg"]
   },
   {
     "id": 1031,
@@ -4076,6 +4196,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "290 ohm Resistor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/290-ohm-resistor-1031-v1.jpg",
+    "images": ["/catalogue/components/290-ohm-resistor-1031-v1.jpg", "/catalogue/components/290-ohm-resistor-1031-v2.jpg", "/catalogue/components/290-ohm-resistor-1031-v3.jpg"]
   },
   {
     "id": 1032,
@@ -4085,6 +4209,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "10k ohm Resitor 1/4 W — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/10k-ohm-resitor-1-4-w-1032-v1.jpg",
+    "images": ["/catalogue/components/10k-ohm-resitor-1-4-w-1032-v1.jpg", "/catalogue/components/10k-ohm-resitor-1-4-w-1032-v2.jpg", "/catalogue/components/10k-ohm-resitor-1-4-w-1032-v3.jpg"]
   },
   {
     "id": 1033,
@@ -4094,6 +4222,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Li-Ion Battery Double cell holder with on/off switch — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/li-ion-battery-double-cell-holder-with-on-off-switch-1033-v1.jpg",
+    "images": ["/catalogue/components/li-ion-battery-double-cell-holder-with-on-off-switch-1033-v1.jpg", "/catalogue/components/li-ion-battery-double-cell-holder-with-on-off-switch-1033-v2.jpg", "/catalogue/components/li-ion-battery-double-cell-holder-with-on-off-switch-1033-v3.jpg"]
   },
   {
     "id": 1034,
@@ -4103,6 +4235,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "18560 Li-Ion Cell Charger Single — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/18560-li-ion-cell-charger-single-1034-v1.jpg",
+    "images": ["/catalogue/components/18560-li-ion-cell-charger-single-1034-v1.jpg", "/catalogue/components/18560-li-ion-cell-charger-single-1034-v2.jpg", "/catalogue/components/18560-li-ion-cell-charger-single-1034-v3.jpg"]
   },
   {
     "id": 1035,
@@ -4112,6 +4248,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "DC Jack 9V Batter Clip — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/dc-jack-9v-batter-clip-1035-v1.jpg",
+    "images": ["/catalogue/components/dc-jack-9v-batter-clip-1035-v1.jpg", "/catalogue/components/dc-jack-9v-batter-clip-1035-v2.jpg", "/catalogue/components/dc-jack-9v-batter-clip-1035-v3.jpg"]
   },
   {
     "id": 1036,
@@ -4121,6 +4261,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "18650 Li-ion Cell 2200mah — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/18650-li-ion-cell-2200mah-1036-v1.jpg",
+    "images": ["/catalogue/components/18650-li-ion-cell-2200mah-1036-v1.jpg", "/catalogue/components/18650-li-ion-cell-2200mah-1036-v2.jpg", "/catalogue/components/18650-li-ion-cell-2200mah-1036-v3.jpg"]
   },
   {
     "id": 1037,
@@ -4130,6 +4274,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "18650 Li-Ion Single Cell Holder — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/18650-li-ion-single-cell-holder-1037-v1.jpg",
+    "images": ["/catalogue/components/18650-li-ion-single-cell-holder-1037-v1.jpg", "/catalogue/components/18650-li-ion-single-cell-holder-1037-v2.jpg", "/catalogue/components/18650-li-ion-single-cell-holder-1037-v3.jpg"]
   },
   {
     "id": 1038,
@@ -4139,6 +4287,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Battery Clip — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/battery-clip-1038-v1.jpg",
+    "images": ["/catalogue/components/battery-clip-1038-v1.jpg", "/catalogue/components/battery-clip-1038-v2.jpg", "/catalogue/components/battery-clip-1038-v3.jpg"]
   },
   {
     "id": 1039,
@@ -4148,6 +4300,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "9V Battery HIW — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/9v-battery-hiw-1039-v1.jpg",
+    "images": ["/catalogue/components/9v-battery-hiw-1039-v1.jpg", "/catalogue/components/9v-battery-hiw-1039-v2.jpg", "/catalogue/components/9v-battery-hiw-1039-v3.jpg"]
   },
   {
     "id": 1040,
@@ -4157,6 +4313,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "18560 Li-Ion Cell Double Holder — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/18560-li-ion-cell-double-holder-1040-v1.jpg",
+    "images": ["/catalogue/components/18560-li-ion-cell-double-holder-1040-v1.jpg", "/catalogue/components/18560-li-ion-cell-double-holder-1040-v2.jpg", "/catalogue/components/18560-li-ion-cell-double-holder-1040-v3.jpg"]
   },
   {
     "id": 1041,
@@ -4166,6 +4326,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "AA Cell — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/aa-cell-1041-v1.jpg",
+    "images": ["/catalogue/components/aa-cell-1041-v1.jpg", "/catalogue/components/aa-cell-1041-v2.jpg", "/catalogue/components/aa-cell-1041-v3.jpg"]
   },
   {
     "id": 1042,
@@ -4175,6 +4339,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "AA Cell Holder (2 cell) — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/aa-cell-holder-2-cell-1042-v1.jpg",
+    "images": ["/catalogue/components/aa-cell-holder-2-cell-1042-v1.jpg", "/catalogue/components/aa-cell-holder-2-cell-1042-v2.jpg", "/catalogue/components/aa-cell-holder-2-cell-1042-v3.jpg"]
   },
   {
     "id": 1043,
@@ -4184,6 +4352,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "AA Cell Holder (4 cell) — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/aa-cell-holder-4-cell-1043-v1.jpg",
+    "images": ["/catalogue/components/aa-cell-holder-4-cell-1043-v1.jpg", "/catalogue/components/aa-cell-holder-4-cell-1043-v2.jpg", "/catalogue/components/aa-cell-holder-4-cell-1043-v3.jpg"]
   },
   {
     "id": 1044,
@@ -4193,6 +4365,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Jumper M-M 40 wire strip — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/jumper-m-m-40-wire-strip-1044-v1.jpg",
+    "images": ["/catalogue/components/jumper-m-m-40-wire-strip-1044-v1.jpg", "/catalogue/components/jumper-m-m-40-wire-strip-1044-v2.jpg", "/catalogue/components/jumper-m-m-40-wire-strip-1044-v3.jpg"]
   },
   {
     "id": 1045,
@@ -4202,6 +4378,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Jumper Wire M-F 40 wire strip — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/jumper-wire-m-f-40-wire-strip-1045-v1.jpg",
+    "images": ["/catalogue/components/jumper-wire-m-f-40-wire-strip-1045-v1.jpg", "/catalogue/components/jumper-wire-m-f-40-wire-strip-1045-v2.jpg", "/catalogue/components/jumper-wire-m-f-40-wire-strip-1045-v3.jpg"]
   },
   {
     "id": 1046,
@@ -4211,6 +4391,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Jumper Wire F-F 40 wire strip — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/jumper-wire-f-f-40-wire-strip-1046-v1.jpg",
+    "images": ["/catalogue/components/jumper-wire-f-f-40-wire-strip-1046-v1.jpg", "/catalogue/components/jumper-wire-f-f-40-wire-strip-1046-v2.jpg", "/catalogue/components/jumper-wire-f-f-40-wire-strip-1046-v3.jpg"]
   },
   {
     "id": 1047,
@@ -4220,6 +4404,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Pair Cable - 1 Meter — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/pair-cable-1-meter-1047-v1.jpg",
+    "images": ["/catalogue/components/pair-cable-1-meter-1047-v1.jpg", "/catalogue/components/pair-cable-1-meter-1047-v2.jpg", "/catalogue/components/pair-cable-1-meter-1047-v3.jpg"]
   },
   {
     "id": 1048,
@@ -4229,6 +4417,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "On/Off big — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/on-off-big-1048-v1.jpg",
+    "images": ["/catalogue/components/on-off-big-1048-v1.jpg", "/catalogue/components/on-off-big-1048-v2.jpg", "/catalogue/components/on-off-big-1048-v3.jpg"]
   },
   {
     "id": 1049,
@@ -4238,6 +4430,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Push Switch — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/push-switch-1049-v1.jpg",
+    "images": ["/catalogue/components/push-switch-1049-v1.jpg", "/catalogue/components/push-switch-1049-v2.jpg", "/catalogue/components/push-switch-1049-v3.jpg"]
   },
   {
     "id": 1050,
@@ -4247,6 +4443,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Ac Joint Connector Clip — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/ac-joint-connector-clip-1050-v1.jpg",
+    "images": ["/catalogue/components/ac-joint-connector-clip-1050-v1.jpg", "/catalogue/components/ac-joint-connector-clip-1050-v2.jpg", "/catalogue/components/ac-joint-connector-clip-1050-v3.jpg"]
   },
   {
     "id": 1051,
@@ -4256,6 +4456,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Breadbaord 400 pts — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/breadbaord-400-pts-1051-v1.jpg",
+    "images": ["/catalogue/components/breadbaord-400-pts-1051-v1.jpg", "/catalogue/components/breadbaord-400-pts-1051-v2.jpg", "/catalogue/components/breadbaord-400-pts-1051-v3.jpg"]
   },
   {
     "id": 1052,
@@ -4265,6 +4469,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Breadbaord 800 pts — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/breadbaord-800-pts-1052-v1.jpg",
+    "images": ["/catalogue/components/breadbaord-800-pts-1052-v1.jpg", "/catalogue/components/breadbaord-800-pts-1052-v2.jpg", "/catalogue/components/breadbaord-800-pts-1052-v3.jpg"]
   },
   {
     "id": 1053,
@@ -4274,6 +4482,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Buzzer 5V Active — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/buzzer-5v-active-1053-v1.jpg",
+    "images": ["/catalogue/components/buzzer-5v-active-1053-v1.jpg", "/catalogue/components/buzzer-5v-active-1053-v2.jpg", "/catalogue/components/buzzer-5v-active-1053-v3.jpg"]
   },
   {
     "id": 1054,
@@ -4283,6 +4495,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "5V Single Channel Relay Module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/5v-single-channel-relay-module-1054-v1.jpg",
+    "images": ["/catalogue/components/5v-single-channel-relay-module-1054-v1.jpg", "/catalogue/components/5v-single-channel-relay-module-1054-v2.jpg", "/catalogue/components/5v-single-channel-relay-module-1054-v3.jpg"]
   },
   {
     "id": 1055,
@@ -4292,6 +4508,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "DC Motor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/dc-motor-1055-v1.jpg",
+    "images": ["/catalogue/components/dc-motor-1055-v1.jpg", "/catalogue/components/dc-motor-1055-v2.jpg", "/catalogue/components/dc-motor-1055-v3.jpg"]
   },
   {
     "id": 1056,
@@ -4301,6 +4521,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "BO Motor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/bo-motor-1056-v1.jpg",
+    "images": ["/catalogue/components/bo-motor-1056-v1.jpg", "/catalogue/components/bo-motor-1056-v2.jpg", "/catalogue/components/bo-motor-1056-v3.jpg"]
   },
   {
     "id": 1057,
@@ -4310,6 +4534,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "BO Motor Wheels 65mm — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/bo-motor-wheels-65mm-1057-v1.jpg",
+    "images": ["/catalogue/components/bo-motor-wheels-65mm-1057-v1.jpg", "/catalogue/components/bo-motor-wheels-65mm-1057-v2.jpg", "/catalogue/components/bo-motor-wheels-65mm-1057-v3.jpg"]
   },
   {
     "id": 1058,
@@ -4319,6 +4547,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "old Solar Plate 6V smallSmall solar panel 70*70 — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/old-solar-plate-6v-smallsmall-solar-panel-70-70-1058-v1.jpg",
+    "images": ["/catalogue/components/old-solar-plate-6v-smallsmall-solar-panel-70-70-1058-v1.jpg", "/catalogue/components/old-solar-plate-6v-smallsmall-solar-panel-70-70-1058-v2.jpg", "/catalogue/components/old-solar-plate-6v-smallsmall-solar-panel-70-70-1058-v3.jpg"]
   },
   {
     "id": 1059,
@@ -4328,6 +4560,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "1W Speaker — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/1w-speaker-1059-v1.jpg",
+    "images": ["/catalogue/components/1w-speaker-1059-v1.jpg", "/catalogue/components/1w-speaker-1059-v2.jpg", "/catalogue/components/1w-speaker-1059-v3.jpg"]
   },
   {
     "id": 1060,
@@ -4337,6 +4573,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "PAM 8403 Audio Amplifier — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/pam-8403-audio-amplifier-1060-v1.jpg",
+    "images": ["/catalogue/components/pam-8403-audio-amplifier-1060-v1.jpg", "/catalogue/components/pam-8403-audio-amplifier-1060-v2.jpg", "/catalogue/components/pam-8403-audio-amplifier-1060-v3.jpg"]
   },
   {
     "id": 1061,
@@ -4346,6 +4586,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "AUX Cable — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/aux-cable-1061-v1.jpg",
+    "images": ["/catalogue/components/aux-cable-1061-v1.jpg", "/catalogue/components/aux-cable-1061-v2.jpg", "/catalogue/components/aux-cable-1061-v3.jpg"]
   },
   {
     "id": 1062,
@@ -4355,6 +4599,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "SG90 Servo Motor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/sg90-servo-motor-1062-v1.jpg",
+    "images": ["/catalogue/components/sg90-servo-motor-1062-v1.jpg", "/catalogue/components/sg90-servo-motor-1062-v2.jpg", "/catalogue/components/sg90-servo-motor-1062-v3.jpg"]
   },
   {
     "id": 1063,
@@ -4364,6 +4612,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Ultrasonic Sensor Holder — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/ultrasonic-sensor-holder-1063-v1.jpg",
+    "images": ["/catalogue/components/ultrasonic-sensor-holder-1063-v1.jpg", "/catalogue/components/ultrasonic-sensor-holder-1063-v2.jpg", "/catalogue/components/ultrasonic-sensor-holder-1063-v3.jpg"]
   },
   {
     "id": 1064,
@@ -4373,6 +4625,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "9V Water Pump + Pipe (15cm) — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/9v-water-pump-pipe-15cm-1064-v1.jpg",
+    "images": ["/catalogue/components/9v-water-pump-pipe-15cm-1064-v1.jpg", "/catalogue/components/9v-water-pump-pipe-15cm-1064-v2.jpg", "/catalogue/components/9v-water-pump-pipe-15cm-1064-v3.jpg"]
   },
   {
     "id": 1065,
@@ -4382,6 +4638,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "3 wing Propeller — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/3-wing-propeller-1065-v1.jpg",
+    "images": ["/catalogue/components/3-wing-propeller-1065-v1.jpg", "/catalogue/components/3-wing-propeller-1065-v2.jpg", "/catalogue/components/3-wing-propeller-1065-v3.jpg"]
   },
   {
     "id": 1066,
@@ -4391,6 +4651,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "HC-06 Bluetooth Module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/hc-06-bluetooth-module-1066-v1.jpg",
+    "images": ["/catalogue/components/hc-06-bluetooth-module-1066-v1.jpg", "/catalogue/components/hc-06-bluetooth-module-1066-v2.jpg", "/catalogue/components/hc-06-bluetooth-module-1066-v3.jpg"]
   },
   {
     "id": 1067,
@@ -4400,6 +4664,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "sound speaker mini — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/sound-speaker-mini-1067-v1.jpg",
+    "images": ["/catalogue/components/sound-speaker-mini-1067-v1.jpg", "/catalogue/components/sound-speaker-mini-1067-v2.jpg", "/catalogue/components/sound-speaker-mini-1067-v3.jpg"]
   },
   {
     "id": 1068,
@@ -4409,6 +4677,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "5V Lithiuim charging module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/5v-lithiuim-charging-module-1068-v1.jpg",
+    "images": ["/catalogue/components/5v-lithiuim-charging-module-1068-v1.jpg", "/catalogue/components/5v-lithiuim-charging-module-1068-v2.jpg", "/catalogue/components/5v-lithiuim-charging-module-1068-v3.jpg"]
   },
   {
     "id": 1069,
@@ -4418,6 +4690,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "HC05 Bluetooth Module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/hc05-bluetooth-module-1069-v1.jpg",
+    "images": ["/catalogue/components/hc05-bluetooth-module-1069-v1.jpg", "/catalogue/components/hc05-bluetooth-module-1069-v2.jpg", "/catalogue/components/hc05-bluetooth-module-1069-v3.jpg"]
   },
   {
     "id": 1070,
@@ -4427,6 +4703,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "PCA9685 16-Channel 12-Bit PWM/Servo Driver I2C Interface — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/pca9685-16-channel-12-bit-pwm-servo-driver-i2c-interface-1070-v1.jpg",
+    "images": ["/catalogue/components/pca9685-16-channel-12-bit-pwm-servo-driver-i2c-interface-1070-v1.jpg", "/catalogue/components/pca9685-16-channel-12-bit-pwm-servo-driver-i2c-interface-1070-v2.jpg", "/catalogue/components/pca9685-16-channel-12-bit-pwm-servo-driver-i2c-interface-1070-v3.jpg"]
   },
   {
     "id": 1071,
@@ -4436,6 +4716,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "uno cable 1.5M — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/uno-cable-1-5m-1071-v1.jpg",
+    "images": ["/catalogue/components/uno-cable-1-5m-1071-v1.jpg", "/catalogue/components/uno-cable-1-5m-1071-v2.jpg", "/catalogue/components/uno-cable-1-5m-1071-v3.jpg"]
   },
   {
     "id": 1072,
@@ -4445,6 +4729,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "L298N Motor Driver — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/l298n-motor-driver-1072-v1.jpg",
+    "images": ["/catalogue/components/l298n-motor-driver-1072-v1.jpg", "/catalogue/components/l298n-motor-driver-1072-v2.jpg", "/catalogue/components/l298n-motor-driver-1072-v3.jpg"]
   },
   {
     "id": 1073,
@@ -4454,6 +4742,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Touch sensor red — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/touch-sensor-red-1073-v1.jpg",
+    "images": ["/catalogue/components/touch-sensor-red-1073-v1.jpg", "/catalogue/components/touch-sensor-red-1073-v2.jpg", "/catalogue/components/touch-sensor-red-1073-v3.jpg"]
   },
   {
     "id": 1074,
@@ -4463,6 +4755,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Touch sensor blue — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/touch-sensor-blue-1074-v1.jpg",
+    "images": ["/catalogue/components/touch-sensor-blue-1074-v1.jpg", "/catalogue/components/touch-sensor-blue-1074-v2.jpg", "/catalogue/components/touch-sensor-blue-1074-v3.jpg"]
   },
   {
     "id": 1075,
@@ -4472,6 +4768,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "MPU6050 Gyro Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/mpu6050-gyro-sensor-1075-v1.jpg",
+    "images": ["/catalogue/components/mpu6050-gyro-sensor-1075-v1.jpg", "/catalogue/components/mpu6050-gyro-sensor-1075-v2.jpg", "/catalogue/components/mpu6050-gyro-sensor-1075-v3.jpg"]
   },
   {
     "id": 1076,
@@ -4481,6 +4781,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Traffic light module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/traffic-light-module-1076-v1.jpg",
+    "images": ["/catalogue/components/traffic-light-module-1076-v1.jpg", "/catalogue/components/traffic-light-module-1076-v2.jpg", "/catalogue/components/traffic-light-module-1076-v3.jpg"]
   },
   {
     "id": 1077,
@@ -4490,6 +4794,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "ESP32 Programming Board — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/esp32-programming-board-1077-v1.jpg",
+    "images": ["/catalogue/components/esp32-programming-board-1077-v1.jpg", "/catalogue/components/esp32-programming-board-1077-v2.jpg", "/catalogue/components/esp32-programming-board-1077-v3.jpg"]
   },
   {
     "id": 1078,
@@ -4499,6 +4807,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Solar panel 6V 110*60mm — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/solar-panel-6v-110-60mm-1078-v1.jpg",
+    "images": ["/catalogue/components/solar-panel-6v-110-60mm-1078-v1.jpg", "/catalogue/components/solar-panel-6v-110-60mm-1078-v2.jpg", "/catalogue/components/solar-panel-6v-110-60mm-1078-v3.jpg"]
   },
   {
     "id": 1079,
@@ -4508,6 +4820,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "laser diode 650nm — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/laser-diode-650nm-1079-v1.jpg",
+    "images": ["/catalogue/components/laser-diode-650nm-1079-v1.jpg", "/catalogue/components/laser-diode-650nm-1079-v2.jpg", "/catalogue/components/laser-diode-650nm-1079-v3.jpg"]
   },
   {
     "id": 1080,
@@ -4517,6 +4833,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "27MHz 4CH RC Remote Control Board Two-Way RC Radio Transmitter and Receiver Board with Antenna — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/27mhz-4ch-rc-remote-control-board-two-way-rc-radio-transmitt-1080-v1.jpg",
+    "images": ["/catalogue/components/27mhz-4ch-rc-remote-control-board-two-way-rc-radio-transmitt-1080-v1.jpg", "/catalogue/components/27mhz-4ch-rc-remote-control-board-two-way-rc-radio-transmitt-1080-v2.jpg", "/catalogue/components/27mhz-4ch-rc-remote-control-board-two-way-rc-radio-transmitt-1080-v3.jpg"]
   },
   {
     "id": 1081,
@@ -4526,6 +4846,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "MQ3 module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/mq3-module-1081-v1.jpg",
+    "images": ["/catalogue/components/mq3-module-1081-v1.jpg", "/catalogue/components/mq3-module-1081-v2.jpg", "/catalogue/components/mq3-module-1081-v3.jpg"]
   },
   {
     "id": 1082,
@@ -4535,6 +4859,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Turbidity sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/turbidity-sensor-1082-v1.jpg",
+    "images": ["/catalogue/components/turbidity-sensor-1082-v1.jpg", "/catalogue/components/turbidity-sensor-1082-v2.jpg", "/catalogue/components/turbidity-sensor-1082-v3.jpg"]
   },
   {
     "id": 1083,
@@ -4544,6 +4872,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "arduino mega — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/arduino-mega-1083-v1.jpg",
+    "images": ["/catalogue/components/arduino-mega-1083-v1.jpg", "/catalogue/components/arduino-mega-1083-v2.jpg", "/catalogue/components/arduino-mega-1083-v3.jpg"]
   },
   {
     "id": 1084,
@@ -4553,6 +4885,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "ESP32 DEvKit Board type C 30 pin cp — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/esp32-devkit-board-type-c-30-pin-cp-1084-v1.jpg",
+    "images": ["/catalogue/components/esp32-devkit-board-type-c-30-pin-cp-1084-v1.jpg", "/catalogue/components/esp32-devkit-board-type-c-30-pin-cp-1084-v2.jpg", "/catalogue/components/esp32-devkit-board-type-c-30-pin-cp-1084-v3.jpg"]
   },
   {
     "id": 1085,
@@ -4562,6 +4898,9 @@ export const componentProducts: ComponentProduct[] = [
     "description": "MAX30102 Heart Rate and Pule Sensor (Black) — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  ,
+    "image": "/catalogue/components/max30102-heart-rate-pulse-sensor-1085-v1.jpg",
+    "images": ["/catalogue/components/max30102-heart-rate-pulse-sensor-1085-v1.jpg", "/catalogue/components/max30102-heart-rate-pulse-sensor-1085-v2.jpg", "/catalogue/components/max30102-heart-rate-pulse-sensor-1085-v3.jpg"]
   },
   {
     "id": 1086,
@@ -4571,6 +4910,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Water Level Sensor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/water-level-sensor-1086-v1.jpg",
+    "images": ["/catalogue/components/water-level-sensor-1086-v1.jpg", "/catalogue/components/water-level-sensor-1086-v2.jpg", "/catalogue/components/water-level-sensor-1086-v3.jpg"]
   },
   {
     "id": 1087,
@@ -4580,6 +4923,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "MQ4 — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/mq4-1087-v1.jpg",
+    "images": ["/catalogue/components/mq4-1087-v1.jpg", "/catalogue/components/mq4-1087-v2.jpg", "/catalogue/components/mq4-1087-v3.jpg"]
   },
   {
     "id": 1088,
@@ -4589,6 +4936,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "DC Motor (TOY Motor) — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/dc-motor-toy-motor-1088-v1.jpg",
+    "images": ["/catalogue/components/dc-motor-toy-motor-1088-v1.jpg", "/catalogue/components/dc-motor-toy-motor-1088-v2.jpg", "/catalogue/components/dc-motor-toy-motor-1088-v3.jpg"]
   },
   {
     "id": 1089,
@@ -4598,6 +4949,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Breadboard 170 points — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/breadboard-170-points-1089-v1.jpg",
+    "images": ["/catalogue/components/breadboard-170-points-1089-v1.jpg", "/catalogue/components/breadboard-170-points-1089-v2.jpg", "/catalogue/components/breadboard-170-points-1089-v3.jpg"]
   },
   {
     "id": 1090,
@@ -4607,6 +4962,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "CR2032 Coin Cell — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/cr2032-coin-cell-1090-v1.jpg",
+    "images": ["/catalogue/components/cr2032-coin-cell-1090-v1.jpg", "/catalogue/components/cr2032-coin-cell-1090-v2.jpg", "/catalogue/components/cr2032-coin-cell-1090-v3.jpg"]
   },
   {
     "id": 1091,
@@ -4616,6 +4975,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Tactile switch big size — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/tactile-switch-big-size-1091-v1.jpg",
+    "images": ["/catalogue/components/tactile-switch-big-size-1091-v1.jpg", "/catalogue/components/tactile-switch-big-size-1091-v2.jpg", "/catalogue/components/tactile-switch-big-size-1091-v3.jpg"]
   },
   {
     "id": 1092,
@@ -4625,6 +4988,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "JoyStick Module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/joystick-module-1092-v1.jpg",
+    "images": ["/catalogue/components/joystick-module-1092-v1.jpg", "/catalogue/components/joystick-module-1092-v2.jpg", "/catalogue/components/joystick-module-1092-v3.jpg"]
   },
   {
     "id": 1093,
@@ -4634,6 +5001,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "16*2 lCD Display with I2C — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/16-2-lcd-display-with-i2c-1093-v1.jpg",
+    "images": ["/catalogue/components/16-2-lcd-display-with-i2c-1093-v1.jpg", "/catalogue/components/16-2-lcd-display-with-i2c-1093-v2.jpg", "/catalogue/components/16-2-lcd-display-with-i2c-1093-v3.jpg"]
   },
   {
     "id": 1094,
@@ -4643,6 +5014,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "1.96 inch OLED Display — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/1-96-inch-oled-display-1094-v1.jpg",
+    "images": ["/catalogue/components/1-96-inch-oled-display-1094-v1.jpg", "/catalogue/components/1-96-inch-oled-display-1094-v2.jpg", "/catalogue/components/1-96-inch-oled-display-1094-v3.jpg"]
   },
   {
     "id": 1095,
@@ -4652,6 +5027,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Vibration Sensor module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/vibration-sensor-module-1095-v1.jpg",
+    "images": ["/catalogue/components/vibration-sensor-module-1095-v1.jpg", "/catalogue/components/vibration-sensor-module-1095-v2.jpg", "/catalogue/components/vibration-sensor-module-1095-v3.jpg"]
   },
   {
     "id": 1096,
@@ -4661,6 +5040,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Adaptor 9V 1Amp — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/adaptor-9v-1amp-1096-v1.jpg",
+    "images": ["/catalogue/components/adaptor-9v-1amp-1096-v1.jpg", "/catalogue/components/adaptor-9v-1amp-1096-v2.jpg", "/catalogue/components/adaptor-9v-1amp-1096-v3.jpg"]
   },
   {
     "id": 1097,
@@ -4670,6 +5053,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Screw Driver Small (FourStroke) full set — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/screw-driver-small-fourstroke-full-set-1097-v1.jpg",
+    "images": ["/catalogue/components/screw-driver-small-fourstroke-full-set-1097-v1.jpg", "/catalogue/components/screw-driver-small-fourstroke-full-set-1097-v2.jpg", "/catalogue/components/screw-driver-small-fourstroke-full-set-1097-v3.jpg"]
   },
   {
     "id": 1098,
@@ -4679,6 +5066,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Arduino UNO SMD — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/arduino-uno-smd-1098-v1.jpg",
+    "images": ["/catalogue/components/arduino-uno-smd-1098-v1.jpg", "/catalogue/components/arduino-uno-smd-1098-v2.jpg", "/catalogue/components/arduino-uno-smd-1098-v3.jpg"]
   },
   {
     "id": 1099,
@@ -4688,6 +5079,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "12v 2Amp Adaptor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/12v-2amp-adaptor-1099-v1.jpg",
+    "images": ["/catalogue/components/12v-2amp-adaptor-1099-v1.jpg", "/catalogue/components/12v-2amp-adaptor-1099-v2.jpg", "/catalogue/components/12v-2amp-adaptor-1099-v3.jpg"]
   },
   {
     "id": 1100,
@@ -4697,6 +5092,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Type C programming cable — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/type-c-programming-cable-1100-v1.jpg",
+    "images": ["/catalogue/components/type-c-programming-cable-1100-v1.jpg", "/catalogue/components/type-c-programming-cable-1100-v2.jpg", "/catalogue/components/type-c-programming-cable-1100-v3.jpg"]
   },
   {
     "id": 1101,
@@ -4706,6 +5105,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Soldering gun 30W witty fox — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/soldering-gun-30w-witty-fox-1101-v1.jpg",
+    "images": ["/catalogue/components/soldering-gun-30w-witty-fox-1101-v1.jpg", "/catalogue/components/soldering-gun-30w-witty-fox-1101-v2.jpg", "/catalogue/components/soldering-gun-30w-witty-fox-1101-v3.jpg"]
   },
   {
     "id": 1102,
@@ -4715,6 +5118,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Small Tactile switch — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/small-tactile-switch-1102-v1.jpg",
+    "images": ["/catalogue/components/small-tactile-switch-1102-v1.jpg", "/catalogue/components/small-tactile-switch-1102-v2.jpg", "/catalogue/components/small-tactile-switch-1102-v3.jpg"]
   },
   {
     "id": 1103,
@@ -4724,6 +5131,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "1k potentiometer — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/1k-potentiometer-1103-v1.jpg",
+    "images": ["/catalogue/components/1k-potentiometer-1103-v1.jpg", "/catalogue/components/1k-potentiometer-1103-v2.jpg", "/catalogue/components/1k-potentiometer-1103-v3.jpg"]
   },
   {
     "id": 1104,
@@ -4733,6 +5144,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "DHT11 module — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/dht11-module-1104-v1.jpg",
+    "images": ["/catalogue/components/dht11-module-1104-v1.jpg", "/catalogue/components/dht11-module-1104-v2.jpg", "/catalogue/components/dht11-module-1104-v3.jpg"]
   },
   {
     "id": 1105,
@@ -4742,6 +5157,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Standalone wire Red — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/standalone-wire-red-1105-v1.jpg",
+    "images": ["/catalogue/components/standalone-wire-red-1105-v1.jpg", "/catalogue/components/standalone-wire-red-1105-v2.jpg", "/catalogue/components/standalone-wire-red-1105-v3.jpg"]
   },
   {
     "id": 1106,
@@ -4751,6 +5170,10 @@ export const componentProducts: ComponentProduct[] = [
     "description": "Piezo sensor 35mm — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/piezo-sensor-35mm-1106-v1.jpg",
+    "images": ["/catalogue/components/piezo-sensor-35mm-1106-v1.jpg", "/catalogue/components/piezo-sensor-35mm-1106-v2.jpg", "/catalogue/components/piezo-sensor-35mm-1106-v3.jpg"]
   },
   {
     "id": 1107,
@@ -4760,5 +5183,9 @@ export const componentProducts: ComponentProduct[] = [
     "description": "9V 2Amp adaptor — sourced from the Black Orange Talent component price list.",
     "specifications": [],
     "availability": "In Stock"
+  
+  ,
+    "image": "/catalogue/components/9v-2amp-adaptor-1107-v1.jpg",
+    "images": ["/catalogue/components/9v-2amp-adaptor-1107-v1.jpg", "/catalogue/components/9v-2amp-adaptor-1107-v2.jpg", "/catalogue/components/9v-2amp-adaptor-1107-v3.jpg"]
   }
 ]

@@ -500,6 +500,12 @@ export function ComponentsStore({
             const qty = quantities[item.id] || 1
             return (
               <article className="cat-card component" key={item.id}>
+                {(() => { const imgs = item.images?.length ? item.images : (item.image ? [item.image] : []); return imgs.length > 0 ? (
+                  <div className="cat-card-media cat-card-media-gallery">
+                    <img className="cat-img-main" src={imgs[0]} alt={item.name} loading="lazy" />
+                    {imgs.length > 1 && <div className="cat-card-thumbs">{imgs.slice(0, 3).map((src, i) => <img key={i} src={src} alt={`${item.name} view ${i + 1}`} loading="lazy" />)}</div>}
+                  </div>
+                ) : null })()}
                 <div className="cat-card-body">
                   <span className="cat-chip">{item.category}</span>
                   <h3>{item.name}</h3>
@@ -516,7 +522,7 @@ export function ComponentsStore({
                       disabled={item.price === null}
                       title={item.price === null ? "Contact for Pricing — please enquire" : undefined}
                       onClick={() => {
-                        addLine({ id: `component-${item.id}`, productId: 12000 + item.id, name: item.name, price: item.price, quantity: qty, image: logo })
+                        addLine({ id: `component-${item.id}`, productId: 12000 + item.id, name: item.name, price: item.price, quantity: qty, image: item.image || logo })
                         notify(`${item.name} × ${qty} added to your catalogue cart.`)
                       }}
                     >{item.price === null ? "Enquire for Pricing" : "Add to Cart"}</button>
