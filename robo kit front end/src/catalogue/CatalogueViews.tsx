@@ -4,6 +4,7 @@ import {
   componentProducts,
   GRADES,
   COMPONENT_CATEGORIES,
+  isDuplicateProjectName,
   type AcademicProject,
   type ComponentProduct,
 } from "../catalogueData"
@@ -320,7 +321,7 @@ export function ProjectDetail({
         <div className="cat-buy">
           <span className="cat-chip">{project.grade}</span>
           <h1 className="project-title">{project.displayName}</h1>
-          {project.sourceName && project.sourceName.trim().toLowerCase() !== project.displayName.trim().toLowerCase() && (
+          {!isDuplicateProjectName(project.displayName, project.sourceName) && (
             <p className="cat-source">Source name: {project.sourceName}</p>
           )}
           <div className="cat-price-big">{money(activePrice)}</div>

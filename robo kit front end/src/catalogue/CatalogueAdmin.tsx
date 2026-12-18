@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react"
-import type { AcademicProject, ComponentProduct } from "../catalogueData"
+import { isDuplicateProjectName, type AcademicProject, type ComponentProduct } from "../catalogueData"
 import "../catalogue.css"
 
 const apiBase = import.meta.env.VITE_API_URL || ""
@@ -81,7 +81,7 @@ export default function CatalogueAdmin() {
             <tbody>
               {projects.map((project) => (
                 <tr key={project.id}>
-                  <td><strong className="project-title">{project.displayName}</strong>{project.sourceName && project.sourceName.trim().toLowerCase() !== project.displayName.trim().toLowerCase() && <small className="admin-cell-subtitle">{project.sourceName}</small>}</td>
+                  <td><strong className="project-title">{project.displayName}</strong>{!isDuplicateProjectName(project.displayName, project.sourceName) && <small className="admin-cell-subtitle">{project.sourceName}</small>}</td>
                   <td>{project.grade}</td><td>{project.price === null ? "Contact" : `₹${project.price}`}</td>
                   <td>{project.threeDPrice === null ? "—" : `₹${project.threeDPrice}`}</td>
                   <td>{project.bomVerified ? "Verified" : "Suggested"}</td>

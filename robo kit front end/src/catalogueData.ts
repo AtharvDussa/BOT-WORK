@@ -14,6 +14,27 @@ export type ComponentProduct = {
 }
 export const GRADES = ["LKG", "UKG", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10\u201312"]
 export const COMPONENT_CATEGORIES = ["Microcontrollers", "Chassis", "Sensors", "LEDs", "Resistors", "Batteries, Holders and Chargers", "Jumper Wires", "Buttons and Connectors", "Motors and Wheels", "Active Components", "Displays", "Communication Modules", "Power Supply", "Other Electronic Components"]
+
+// Source names that are just typo'd copies of the display name. Hide them so a
+// project name is not shown twice (once dark, once muted) in the UI.
+const DUPLICATE_SOURCE_NAMES: Record<string, string> = {
+  "Balloon Car": "Baloon Car",
+  "Amphibious Vehicle": "Amphibuous Vehicle",
+  "Electronic Playdough": "Electronic Playdogh",
+  "Piezo Electricity Generator (2)": "Piezo Elctricity Genrator (2)",
+  "Laser Security System": "Lazer Security System",
+  "Dry Wet Waste Separator": "Dry Wet Waste Seperator",
+  "Color Separator (Software Project)": "Color seperator (Software Project)",
+  "Python Game (Space Invaders)": "Python game ( Space Iinvadors)",
+  "Smart Trolley": "Smart Trolly",
+}
+
+export function isDuplicateProjectName(displayName: string, sourceName: string): boolean {
+  const normalizedDisplay = displayName.trim().toLowerCase()
+  const normalizedSource = sourceName.trim().toLowerCase()
+  if (!normalizedSource || normalizedSource === normalizedDisplay) return true
+  return (DUPLICATE_SOURCE_NAMES[displayName.trim()] || "").toLowerCase() === normalizedSource
+}
 export const academicProjects: AcademicProject[] = [
   {
     "id": 1,
