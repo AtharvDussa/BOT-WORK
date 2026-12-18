@@ -251,7 +251,7 @@ export function AcademicCatalogue({
               </div>
               <div className="cat-card-body">
                 <div className="cat-card-tags"><span>{project.category}</span><span>{project.difficulty}</span></div>
-                <h3>{project.displayName}</h3>
+                <h3 className="project-title">{project.displayName}</h3>
                 <p>{project.description}</p>
                 <div className="cat-price">
                   <strong>{money(project.price)}</strong>
@@ -319,8 +319,10 @@ export function ProjectDetail({
         </div>
         <div className="cat-buy">
           <span className="cat-chip">{project.grade}</span>
-          <h1>{project.displayName}</h1>
-          <p className="cat-source">Source name: {project.sourceName}</p>
+          <h1 className="project-title">{project.displayName}</h1>
+          {project.sourceName && project.sourceName.trim().toLowerCase() !== project.displayName.trim().toLowerCase() && (
+            <p className="cat-source">Source name: {project.sourceName}</p>
+          )}
           <div className="cat-price-big">{money(activePrice)}</div>
           {project.threeDPrice !== null && (
             <div className="cat-variants">
@@ -412,7 +414,7 @@ export function ProjectDetail({
               {related.map((item) => (
                 <article className="cat-card" key={item.id}>
                   <Image src={item.image} alt={item.displayName} />
-                  <div className="cat-card-body"><h3>{item.displayName}</h3><strong>{money(item.price)}</strong></div>
+                  <div className="cat-card-body"><h3 className="project-title">{item.displayName}</h3><strong>{money(item.price)}</strong></div>
                 </article>
               ))}
             </div>

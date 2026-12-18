@@ -42,15 +42,18 @@ export default function CatalogueAdmin() {
 
   useEffect(() => { void load() }, [load])
 
-  const componentEditorOpen = componentDraft !== null
+  const editorOpen = draft !== null || componentDraft !== null
   useEffect(() => {
-    if (!componentEditorOpen) return
+    if (!editorOpen) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setComponentDraft(null)
+      if (event.key === "Escape") {
+        setDraft(null)
+        setComponentDraft(null)
+      }
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [componentEditorOpen])
+  }, [editorOpen])
 
   const run = async (task: () => Promise<unknown>, message: string) => {
     try { await task(); setNotice(message); setError(""); await load() }
@@ -78,7 +81,7 @@ export default function CatalogueAdmin() {
             <tbody>
               {projects.map((project) => (
                 <tr key={project.id}>
-                  <td><strong>{project.displayName}</strong><small className="admin-cell-subtitle">{project.sourceName}</small></td>
+                  <td><strong className="project-title">{project.displayName}</strong>{project.sourceName && project.sourceName.trim().toLowerCase() !== project.displayName.trim().toLowerCase() && <small className="admin-cell-subtitle">{project.sourceName}</small>}</td>
                   <td>{project.grade}</td><td>{project.price === null ? "Contact" : `₹${project.price}`}</td>
                   <td>{project.threeDPrice === null ? "—" : `₹${project.threeDPrice}`}</td>
                   <td>{project.bomVerified ? "Verified" : "Suggested"}</td>
@@ -92,26 +95,31 @@ export default function CatalogueAdmin() {
             </tbody>
           </table>
           {draft && (
-            <div className="cat-modal-inline">
-              <h3>{draft.id ? "Edit" : "Add"} project</h3>
-              <div className="cat-inline-grid">
-                <label>Display name<input value={draft.displayName} onChange={(e) => setDraft({ ...draft, displayName: e.target.value })} /></label>
-                <label>Source name<input value={draft.sourceName} onChange={(e) => setDraft({ ...draft, sourceName: e.target.value })} /></label>
-                <label>Grade<input value={draft.grade} onChange={(e) => setDraft({ ...draft, grade: e.target.value })} /></label>
-                <label>Category<input value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} /></label>
-                <label>Price (blank = contact)<input type="number" value={draft.price ?? ""} onChange={(e) => setDraft({ ...draft, price: e.target.value === "" ? null : Number(e.target.value) })} /></label>
-                <label>3D body price<input type="number" value={draft.threeDPrice ?? ""} onChange={(e) => setDraft({ ...draft, threeDPrice: e.target.value === "" ? null : Number(e.target.value) })} /></label>
-                <label>Difficulty<input value={draft.difficulty} onChange={(e) => setDraft({ ...draft, difficulty: e.target.value })} /></label>
-                <label>Availability<input value={draft.availability} onChange={(e) => setDraft({ ...draft, availability: e.target.value })} /></label>
-                <label className="wide">Image URL<input value={draft.image} onChange={(e) => setDraft({ ...draft, image: e.target.value })} /></label>
-                <label className="wide">Description<textarea rows={2} value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} /></label>
+            <div className="cat-modal-backdrop" role="presentation" onClick={() => setDraft(null)}>
+              <div className="cat-modal cat-modal-form" role="dialog" aria-modal="true" aria-label={draft.id ? "Edit project" : "Add project"} onClick={(e) => e.stopPropagation()}>
+                <button className="cat-modal-close" onClick={() => setDraft(null)} aria-label="Close project editor">×</button>
+                <h3>{draft.id ? "Edit" : "Add"} project</h3>
+                <div className="cat-inline-grid">
+                  <label>Display name<input value={draft.displayName} onChange={(e) => setDraft({ ...draft, displayName: e.target.value })} /></label>
+                  <label>Source name<input value={draft.sourceName} onChange={(e) => setDraft({ ...draft, sourceName: e.target.value })} /></label>
+                  <label>Grade<input value={draft.grade} onChange={(e) => setDraft({ ...draft, grade: e.target.value })} /></label>
+                  <label>Category<input value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} /></label>
+                  <label>Price (blank = contact)<input type="number" value={draft.price ?? ""} onChange={(e) => setDraft({ ...draft, price: e.target.value === "" ? null : Number(e.target.value) })} /></label>
+                  <label>3D body price<input type="number" value={draft.threeDPrice ?? ""} onChange={(e) => setDraft({ ...draft, threeDPrice: e.target.value === "" ? null : Number(e.target.value) })} /></label>
+                  <label>Difficulty<input value={draft.difficulty} onChange={(e) => setDraft({ ...draft, difficulty: e.target.value })} /></label>
+                  <label>Availability<input value={draft.availability} onChange={(e) => setDraft({ ...draft, availability: e.target.value })} /></label>
+                  <label className="wide">Image URL<input value={draft.image} onChange={(e) => setDraft({ ...draft, image: e.target.value })} /></label>
+                  <label className="wide">Description<textarea rows={2} value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} /></label>
+                </div>
+                <div className="cat-modal-actions">
+                  <button className="btn btn-primary" onClick={() => void run(async () => {
+                    const { id, ...body } = draft
+                    await adminRequest(id ? `/admin/academic/projects/${id}` : "/admin/academic/projects", token, { method: id ? "PUT" : "POST", body: JSON.stringify(body) })
+                    setDraft(null)
+                  }, "Project saved.")}>Save project</button>
+                  <button className="btn btn-outline" onClick={() => setDraft(null)}>Cancel</button>
+                </div>
               </div>
-              <button className="btn btn-primary" onClick={() => void run(async () => {
-                const { id, ...body } = draft
-                await adminRequest(id ? `/admin/academic/projects/${id}` : "/admin/academic/projects", token, { method: id ? "PUT" : "POST", body: JSON.stringify(body) })
-                setDraft(null)
-              }, "Project saved.")}>Save project</button>
-              <button className="btn btn-outline" onClick={() => setDraft(null)}>Cancel</button>
             </div>
           )}
         </>
